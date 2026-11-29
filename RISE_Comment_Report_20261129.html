@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>네이버 X 토스 RISE ETF 일일 댓글 현황 (2026.11.29)</title>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:-apple-system,BlinkMacSystemFont,'Noto Sans KR','Pretendard',sans-serif; background:linear-gradient(135deg,#F4F7F9 0%,#E8EEF3 100%); color:#2C3E50; padding:30px 20px; line-height:1.5; }
+.container { max-width:1200px; margin:0 auto; }
+
+/* 상단 히어로 */
+.hero { background:#FFE082; color:#1A2E45; padding:18px 22px; border-radius:14px; margin-bottom:10px; box-shadow:0 4px 20px rgba(0,0,0,0.08); display:flex; justify-content:space-between; align-items:center; gap:16px; }
+.hero-left { display:flex; flex-direction:column; gap:10px; min-width:0; }
+.hero-title { font-size:22px; font-weight:900; letter-spacing:-0.6px; color:#1A2E45; line-height:1.2; }
+.hero-meta { display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+.hero-date { font-size:14px; font-weight:700; color:#1A2E45; opacity:0.85; }
+.hero-dept { font-size:12px; font-weight:800; color:#1A2E45; background:#FFBC00; padding:4px 12px; border-radius:20px; letter-spacing:-0.3px; }
+.hero-stats { display:flex; flex-direction:column; gap:8px; flex-shrink:0; }
+.hero-stat { font-size:13px; font-weight:800; padding:6px 14px; border-radius:20px; color:#fff; white-space:nowrap; text-align:center; min-width:96px; }
+.hero-stat.naver { background:#03C75A; }
+.hero-stat.toss { background:#0064FF; }
+.total-line { text-align:right; font-size:13px; font-weight:700; color:#1A2E45; margin-bottom:14px; padding-right:4px; }
+
+/* 카드 그리드 */
+.card-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(320px,1fr)); gap:14px; margin-bottom:20px; }
+.card { background:#fff; border-radius:10px; overflow:hidden; border-top:5px solid #F9A825; box-shadow:0 2px 8px rgba(0,0,0,0.06); }
+.card-header { display:flex; align-items:center; padding:14px 16px; cursor:pointer; gap:10px; }
+.card-header:hover { background:#FAFAFA; }
+.tag { font-size:11px; font-weight:700; padding:2px 8px; border-radius:4px; flex-shrink:0; white-space:nowrap; }
+.tag-positive { background:#E8F5E9; color:#2E7D32; }
+.tag-negative { background:#FFEBEE; color:#C62828; }
+.tag-neutral { background:#F5F5F5; color:#757575; }
+.etf-name { flex:1; font-weight:600; font-size:14px; }
+.count { font-size:12px; color:#666; white-space:nowrap; }
+.arrow { font-size:10px; color:#999; transition:transform .2s; }
+.card.open .arrow { transform:rotate(180deg); }
+.card-summary { padding:0 16px 12px; font-size:13px; color:#555; }
+.card-detail { display:none; padding:0 16px 16px; border-top:1px solid #EEE; }
+.card.open .card-detail { display:block; }
+
+/* 댓글 */
+.comment { padding:10px 0; border-bottom:1px solid #F0F0F0; }
+.comment:last-child { border-bottom:none; }
+.comment-meta { display:flex; align-items:center; gap:8px; margin-bottom:4px; flex-wrap:wrap; }
+.badge { color:#fff; font-size:11px; padding:2px 7px; border-radius:4px; font-weight:500; }
+.author { font-size:12px; color:#333; font-weight:600; }
+.date { font-size:11px; color:#999; }
+.meta-stat { font-size:11px; color:#888; }
+.comment-title { font-size:13px; font-weight:700; color:#1A2E45; margin-bottom:2px; word-break:break-word; }
+.comment-body { font-size:13px; color:#444; word-break:break-word; }
+.more-note { text-align:center; padding:10px; font-size:12px; color:#999; }
+
+/* 검색바 */
+.search-bar { margin-bottom:14px; position:relative; }
+.search-input { width:100%; padding:12px 44px 12px 16px; border:2px solid #E0E6EB; border-radius:10px; font-size:14px; font-family:inherit; background:#fff; outline:none; transition:border-color .15s; -webkit-appearance:none; }
+.search-input:focus { border-color:#F9A825; }
+.search-icon { position:absolute; right:16px; top:50%; transform:translateY(-50%); font-size:16px; color:#999; pointer-events:none; }
+mark { background:#FFF59D; color:inherit; padding:0 2px; border-radius:3px; font-weight:700; }
+.no-results { text-align:center; padding:40px 20px; color:#999; font-size:14px; background:#fff; border-radius:10px; }
+
+/* 반응형 */
+@media (max-width:600px) {
+  body { padding:12px 8px; }
+  .hero { padding:14px 16px; gap:10px; }
+  .hero-title { font-size:16px; }
+  .hero-date { font-size:12px; }
+  .hero-dept { font-size:10px; padding:3px 9px; }
+  .hero-stat { font-size:11px; padding:5px 10px; min-width:78px; }
+  .total-line { font-size:11px; }
+  .search-input { padding:10px 38px 10px 14px; font-size:13px; }
+  .card-grid { grid-template-columns:1fr; gap:10px; }
+  .card-header { padding:12px 14px; }
+  .etf-name { font-size:13px; }
+  .comment-body { font-size:12px; }
+}
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- 1) 히어로 -->
+  <div class="hero">
+    <div class="hero-left">
+      <div class="hero-title">RISE ETF 일일 댓글 현황</div>
+      <div class="hero-meta">
+        <span class="hero-date">2026.11.29 (일)</span>
+        <span class="hero-dept">디지털마케팅본부</span>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <span class="hero-stat naver">네이버 1건</span>
+      <span class="hero-stat toss">토스 14건</span>
+    </div>
+  </div>
+
+  <div class="total-line" id="total-line">총 9종목 15건</div>
+
+  <!-- 2) 검색바 -->
+  <div class="search-bar">
+    <input type="search" id="search-input" class="search-input" placeholder="종목명·댓글 제목·본문 검색 (예: 미국배당, 수익률, 괴리율…)" autocomplete="off">
+    <span class="search-icon">🔍</span>
+  </div>
+
+  <!-- 3) 댓글 있는 종목 카드 -->
+  <div class="card-grid" id="card-grid">
+    
+        <div class="card">
+          <div class="card-header" onclick="this.parentElement.classList.toggle('open')">
+            <span class="tag tag-neutral">중립</span>
+            <span class="etf-name">RISE 코리아밸류업위클리고정커버드콜</span>
+            <span class="count">5건</span>
+            <span class="arrow">▼</span>
+          </div>
+          <div class="card-summary">투자자들은 포트폴리오 조정과 장기 투자 의지를 보이나, 커버드콜의 원금 감소 우려도 제기</div>
+          <div class="card-detail">
+            <div class="comment" data-search="비율 조정 할려구요 치피 중요하니 모아가고 미스티 300주로 수정하고 코니 없애고 미스티랑 같음 울티 300주정도만 모아볼까함 QQQI 중요하니 모아가고 예티 없앨꺼고 다 판매 GDXY 금 인데 금 모아갈 예정  여러분들의 성심 답변 해준결과 이렇게 수정하기로 했습니다 조언 감사합니다">
+              <div class="comment-meta">
+                <span class="badge" style="background:#0064FF">토스</span>
+                <span class="author">모**짱</span>
+                <span class="date">2026.11.29</span>
+              </div>
+              
+              <div class="comment-body">비율 조정 할려구요<br>치피 중요하니 모아가고<br>미스티 300주로 수정하고<br>코니 없애고 미스티랑 같음<br>울티 300주정도만 모아볼까함<br>QQQI 중요하니 모아가고<br>예티 없앨꺼고 다 판매<br>GDXY 금 인데 금 모아갈 예정<br><br>여러분들의 성심 답변 해준결과 이렇게 수정하기로 했습니다 조언 감사합니다</div>
+            </div>
+            <div class="comment" data-search="저는 지금 자산의 대부분을 국내지수 커버드콜에 투자중인데요, 라코밸에도 약 5천정도 현재 -16%정도입니다.   커버드콜의 분배금만을 보고 투자했는데,  커버드콜에 대한 이야기를 듣고, 관련정보를 찾아보면,  결국 커버드콜은 내돈에서 배당을 주는것이고, 원금이 녹는다는 이야기인데,  그럼, 결국 지금있는 5천만원이 몇년뒤면 0원이 된다는 이야기인데, 이걸 계속 들고 있는게 맞는건가요?   가지고 있으면 계속 떨어진다는 소리인가 싶어서요.  현재 50대 퇴직자인데, 너무 막막하네요!  매일 클로드랑 아무리 얘기해봐야 답답해서,  역 지금 투자하시는 분들의 의견과 생각이 너무 궁금합니다.  조언과 생각 좀 부탁드려요  이거 말고도 코덱스타겟위클리커버드콜과 타이거배당커버드콜도 있는데…">
+              <div class="comment-meta">
+                <span class="badge" style="background:#0064FF">토스</span>
+                <span class="author">당********2</span>
+                <span class="date">2026.11.29</span>
+              </div>
+              
+              <div class="comment-body">저는 지금 자산의 대부분을 국내지수 커버드콜에 투자중인데요, 라코밸에도 약 5천정도 현재 -16%정도입니다. <br><br>커버드콜의 분배금만을 보고 투자했는데, <br>커버드콜에 대한 이야기를 듣고, 관련정보를 찾아보면,<br><br>결국 커버드콜은 내돈에서 배당을 주는것이고,<br>원금이 녹는다는 이야기인데, <br>그럼, 결국 지금있는 5천만원이 몇년뒤면 0원이 된다는<br>이야기인데, 이걸 계속 들고 있는게 맞는건가요? <br><br>가지고 있으면 계속 떨어진다는 소리인가 싶어서요.<br><br>현재 50대 퇴직자인데, 너무 막막하네요! <br>매일 클로드랑 아무리 얘기해봐야 답답해서, <br>역 지금 투자하시는 분들의 의견과 생각이 너무 궁금합니다.<br><br>조언과 생각 좀 부탁드려요<br><br>이거 말고도 코덱스타겟위클리커버드콜과 타이거배당커버드콜도 있는데…</div>
+            </div>
+            <div class="comment" data-search="장기로 보고있어 수익률 신경은 안쓰거든요 코스피 오르면 이것도 오르는거 같아서요 그런데 커버드콜 반대론자는 이걸 왜사냐고 한심하다고 말하는데 하여튼 복잡하네요">
+              <div class="comment-meta">
+                <span class="badge" style="background:#0064FF">토스</span>
+                <span class="author">포*에</span>
+                <span class="date">2026.11.29</span>
+              </div>
+              
+              <div class="comment-body">장기로 보고있어 수익률 신경은 안쓰거든요<br>코스피 오르면 이것도 오르는거 같아서요 그런데<br>커버드콜 반대론자는 이걸 왜사냐고 한심하다고 말하는데<br>하여튼 복잡하네요</div>
+            </div>
+            <div class="comment" data-search="12000원대도 괜찮을까요 지난주 11000원대를 놓쳐서  다음주는 많이 올라갈 듯 다른 계좌 16000원대라 ㅠ 정년때까지 모아가려구요">
+              <div class="comment-meta">
+                <span class="badge" style="background:#0064FF">토스</span>
+                <span class="author">고**********3</span>
+                <span class="date">2026.11.29</span>
+              </div>
+              
+              <div class="comment-body">12000원대도 괜찮을까요<br>지난주 11000원대를 놓쳐서 <br>다음주는 많이 올라갈 듯<br>다른 계좌 16000원대라 ㅠ<br>정년때까지 모아가려구요</div>
+            </div>
+            <div class="comment" data-search="라코밸 장기투자하려는데 작년에비해 배당금이 많이 오른 이유가 있나요?? 특별배당이  있는건가요?">
+              <div class="comment-meta">
+                <span class="badge" style="background:#0064FF">토스</span>
+                <span class="author">하*잉</span>
+                <span class="date">2026.11.29</span>
+              </div>
+              
+              <div class="comment-body">라코밸 장기투자하려는데<br>작년에비해 배당금이 많이 오른 이유가 있나요??<br>특별배당이  있는건가요?</div>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header" onclick="this.parentElement.classList.toggle('open')">
+            <span class="tag tag-negative">부정</span>
+            <span class="etf-name">RISE 현대차고정피지컬AI</span>
+            <span class="count">3건</span>
+            <span class="arrow">▼</span>
+          </div>
+          <div class="card-summary">큰 손실로 인해 부정적인 매도 분위기가 지배적</div>
+          <div class="card-detail">
+            <div class="comment" data-search="진작 손절못한 내가 원망 스럽다   이재라도 손절하고 갈아타는사람 있나여">
+              <div class="comment-meta">
+                <span class="badge" style="background:#0064FF">토스</span>
+                <span class="author">젠*심</span>
+                <span class="date">2026.11.29</span> <span class="meta-stat">❤️ 1</span>
+              </div>
+              
+              <div class="comment-body">진작 손절못한 내가 원망 스럽다 <br><br>이재라도 손절하고 갈아타는사람 있나여</div>
+            </div>
+            <div class="comment" data-search="근데 궁굼한게 있는데 현대차랑 기아가 포트 절반이면  못해도 배당3프로는 줘야하는거아님?">
+              <div class="comment-meta">
+                <span class="badge" style="background:#0064FF">토스</span>
+                <span class="author">J*투</span>
+                <span class="date">2026.11.29</span> <span class="meta-stat">❤️ 1</span>
+              </div>
+              
+              <div class="comment-body">근데 궁굼한게 있는데<br>현대차랑 기아가 포트 절반이면 <br>못해도 배당3프로는 줘야하는거아님?</div>
+            </div>
+            <div class="comment" data-search="13491원 (1000주) -53.2%">
+              <div class="comment-meta">
+                <span class="badge" style="background:#0064FF">토스</span>
+                <span class="author">물**요</span>
+                <span class="date">2026.11.29</span> <span class="meta-stat">❤️ 1</span>
+              </div>
+              
+              <div class="comment-body">13491원 (1000주)<br>-53.2%</div>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header" onclick="this.parentElement.classList.toggle('open')">
+            <span class="tag tag-negative">부정</span>
+            <span class="etf-name">RISE 미국AI밸류체인데일리고정커버드콜</span>
+            <span class="count">1건</span>
+            <span class="arrow">▼</span>
+          </div>
+          <div class="card-summary">하락 시 과도한 손실로 투자자 불만 증가</div>
+          <div class="card-detail">
+            <div class="comment" data-search="상승땐 1배수도 못따라가는 놈이 무슨 하락률이 2배 레버리지랑 같냐">
+              <div class="comment-meta">
+                <span class="badge" style="background:#0064FF">토스</span>
+                <span class="author">램*롱</span>
+                <span class="date">2026.11.29</span>
+              </div>
+              
+              <div class="comment-body">상승땐 1배수도 못따라가는 놈이 무슨 하락률이 2배 레버리지랑 같냐</div>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header" onclick="this.parentElement.classList.toggle('open')">
+            <span class="tag tag-neutral">중립</span>
+            <span class="etf-name">RISE 미국테크100데일리고정커버드콜</span>
+            <span class="count">1건</span>
+            <span class="arrow">▼</span>
+          </div>
+          <div class="card-summary">투자자들 배당 관련 의문 제기, 중립적 분위기</div>
+          <div class="card-detail">
+            <div class="comment" data-search="배당세금 왜안때는냐 여러분들 잔고가 파란색이냐 빨간색이냐에 따라 땝니다 파랑이면 안때용 ㅜㅜ 파란색인분들 손">
+              <div class="comment-meta">
+                <span class="badge" style="background:#0064FF">토스</span>
+                <span class="author">s*********으</span>
+                <span class="date">2026.11.29</span> <span class="meta-stat">❤️ 10</span>
+              </div>
+              
+              <div class="comment-body">배당세금 왜안때는냐 여러분들 잔고가 파란색이냐 빨간색이냐에 따라 땝니다 파랑이면 안때용 ㅜㅜ 파란색인분들 손</div>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header" onclick="this.parentElement.classList.toggle('open')">
+            <span class="tag tag-neutral">중립</span>
+            <span class="etf-name">RISE 200위클리커버드콜</span>
+            <span class="count">1건</span>
+            <span class="arrow">▼</span>
+          </div>
+          <div class="card-summary">커뮤니티에서 구체적인 의견이나 데이터 없이 동영상 링크만 공유됨</div>
+          <div class="card-detail">
+            <div class="comment" data-search="https://www.youtube.com/watch?v=4ex2BIAJMuM">
+              <div class="comment-meta">
+                <span class="badge" style="background:#0064FF">토스</span>
+                <span class="author">물*****생</span>
+                <span class="date">2026.11.29</span> <span class="meta-stat">❤️ 5</span>
+              </div>
+              
+              <div class="comment-body">https://www.youtube.com/watch?v=4ex2BIAJMuM</div>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header" onclick="this.parentElement.classList.toggle('open')">
+            <span class="tag tag-neutral">중립</span>
+            <span class="etf-name">RISE 미국AI밸류체인TOP3Plus</span>
+            <span class="count">1건</span>
+            <span class="arrow">▼</span>
+          </div>
+          <div class="card-summary">커뮤니티에서 구체적인 의견 없이 정보 공유 위주</div>
+          <div class="card-detail">
+            <div class="comment" data-search="구성 참고">
+              <div class="comment-meta">
+                <span class="badge" style="background:#0064FF">토스</span>
+                <span class="author">자********6</span>
+                <span class="date">2026.11.29</span>
+              </div>
+              
+              <div class="comment-body">구성 참고</div>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header" onclick="this.parentElement.classList.toggle('open')">
+            <span class="tag tag-negative">부정</span>
+            <span class="etf-name">RISE 삼성전자단일종목레버리지</span>
+            <span class="count">1건</span>
+            <span class="arrow">▼</span>
+          </div>
+          <div class="card-summary">혼란과 실망 속에서 회복 의지 표현</div>
+          <div class="card-detail">
+            <div class="comment" data-search="나쁜생각말고 가족들 생각해서 악착같이 살아나걍,,,,, 괴로운만음에 소주3병 마셨습니다 나쁜생각말고 밑바닥부터 시작해서 다시 일어설 각오해야합니다 한순간 실수라생각하고 밑바닥부터 기어서 다시일어서야죠">
+              <div class="comment-meta">
+                <span class="badge" style="background:#03C75A">네이버</span>
+                <span class="author">어*****2</span>
+                <span class="date">2026.11.29</span> <span class="meta-stat">👁 2</span>
+              </div>
+              <div class="comment-title">나쁜생각말고 가족들 생각해서 악착같이 살아나걍,,,,,</div>
+              <div class="comment-body">괴로운만음에 소주3병 마셨습니다 나쁜생각말고 밑바닥부터 시작해서 다시 일어설 각오해야합니다 한순간 실수라생각하고 밑바닥부터 기어서 다시일어서야죠</div>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header" onclick="this.parentElement.classList.toggle('open')">
+            <span class="tag tag-positive">긍정</span>
+            <span class="etf-name">RISE 중국MSCI China(H)</span>
+            <span class="count">1건</span>
+            <span class="arrow">▼</span>
+          </div>
+          <div class="card-summary">긍정적인 매수 권유 댓글이 주를 이룸</div>
+          <div class="card-detail">
+            <div class="comment" data-search="내꺼 사라 내꺼 사라">
+              <div class="comment-meta">
+                <span class="badge" style="background:#0064FF">토스</span>
+                <span class="author">탈*********1</span>
+                <span class="date">2026.11.29</span>
+              </div>
+              
+              <div class="comment-body">내꺼 사라 내꺼 사라</div>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header" onclick="this.parentElement.classList.toggle('open')">
+            <span class="tag tag-neutral">중립</span>
+            <span class="etf-name">RISE KRX300</span>
+            <span class="count">1건</span>
+            <span class="arrow">▼</span>
+          </div>
+          <div class="card-summary">제한적인 댓글로 구체적인 긍정/부정 판단 어려움</div>
+          <div class="card-detail">
+            <div class="comment" data-search="1빠~~">
+              <div class="comment-meta">
+                <span class="badge" style="background:#0064FF">토스</span>
+                <span class="author">바****냥</span>
+                <span class="date">2026.11.29</span>
+              </div>
+              
+              <div class="comment-body">1빠~~</div>
+            </div>
+          </div>
+        </div>
+  </div>
+  <div class="no-results" id="no-results" style="display:none">검색 결과가 없습니다.</div>
+
+</div>
+<script>
+(function() {
+  const input = document.getElementById('search-input');
+  const cards = Array.from(document.querySelectorAll('.card'));
+  const totalLine = document.getElementById('total-line');
+  const noResults = document.getElementById('no-results');
+  const originalTotal = totalLine.textContent;
+
+  document.querySelectorAll('.comment-title, .comment-body, .etf-name').forEach(el => {
+    el.dataset.orig = el.innerHTML;
+  });
+
+  function escapeReg(s) { return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
+
+  function highlight(el, term) {
+    if (!el) return;
+    const orig = el.dataset.orig || '';
+    if (!term) { el.innerHTML = orig; return; }
+    const ph = '@@RISE_BR_SENTINEL@@';
+    const safe = orig.replace(/<br\s*\/?>/gi, ph);
+    const re = new RegExp(escapeReg(term), 'gi');
+    el.innerHTML = safe.replace(re, m => '<mark>' + m + '</mark>').replace(new RegExp(ph, 'g'), '<br>');
+  }
+
+  function runSearch() {
+    const term = input.value.trim();
+    if (!term) {
+      cards.forEach(card => {
+        card.style.display = '';
+        card.classList.remove('open');
+        highlight(card.querySelector('.etf-name'), '');
+        card.querySelectorAll('.comment').forEach(c => {
+          c.style.display = '';
+          highlight(c.querySelector('.comment-title'), '');
+          highlight(c.querySelector('.comment-body'), '');
+        });
+      });
+      totalLine.textContent = originalTotal;
+      noResults.style.display = 'none';
+      return;
+    }
+    const termLower = term.toLowerCase();
+    let matchedCards = 0, matchedComments = 0;
+    cards.forEach(card => {
+      const nameEl = card.querySelector('.etf-name');
+      const nameMatched = ((nameEl && nameEl.dataset.orig) || '').toLowerCase().includes(termLower);
+      let cardMatched = nameMatched, cnt = 0;
+      highlight(nameEl, nameMatched ? term : '');
+      card.querySelectorAll('.comment').forEach(c => {
+        const data = (c.dataset.search || '').toLowerCase();
+        const commentMatched = data.includes(termLower);
+        if (commentMatched || nameMatched) {
+          c.style.display = '';
+          cnt++;
+          if (commentMatched) cardMatched = true;
+          highlight(c.querySelector('.comment-title'), commentMatched ? term : '');
+          highlight(c.querySelector('.comment-body'), commentMatched ? term : '');
+        } else {
+          c.style.display = 'none';
+        }
+      });
+      if (cardMatched) {
+        card.style.display = '';
+        card.classList.add('open');
+        matchedCards++;
+        matchedComments += cnt;
+      } else {
+        card.style.display = 'none';
+        card.classList.remove('open');
+      }
+    });
+    totalLine.textContent = '🔍 "' + term + '" 검색결과: ' + matchedCards + '종목 ' + matchedComments + '건';
+    noResults.style.display = matchedCards === 0 ? 'block' : 'none';
+  }
+
+  let t;
+  input.addEventListener('input', () => {
+    clearTimeout(t);
+    t = setTimeout(runSearch, 120);
+  });
+  input.addEventListener('search', runSearch);
+})();
+</script>
+</body>
+</html>
