@@ -1,0 +1,1567 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>네이버 X 토스 RISE ETF 일일 댓글 현황 (2026.12.22)</title>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:-apple-system,BlinkMacSystemFont,'Noto Sans KR','Pretendard',sans-serif; background:linear-gradient(135deg,#F4F7F9 0%,#E8EEF3 100%); color:#2C3E50; padding:30px 20px; line-height:1.5; }
+.container { max-width:1200px; margin:0 auto; }
+
+/* 상단 히어로 */
+.hero { background:#F8BBD0; color:#1A2E45; padding:18px 22px; border-radius:14px; margin-bottom:10px; box-shadow:0 4px 20px rgba(0,0,0,0.08); display:flex; justify-content:space-between; align-items:center; gap:16px; }
+.hero-left { display:flex; flex-direction:column; gap:10px; min-width:0; }
+.hero-title { font-size:22px; font-weight:900; letter-spacing:-0.6px; color:#1A2E45; line-height:1.2; }
+.hero-meta { display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+.hero-date { font-size:14px; font-weight:700; color:#1A2E45; opacity:0.85; }
+.hero-dept { font-size:12px; font-weight:800; color:#1A2E45; background:#FFBC00; padding:4px 12px; border-radius:20px; letter-spacing:-0.3px; }
+.hero-stats { display:flex; flex-direction:column; gap:8px; flex-shrink:0; }
+.hero-stat { font-size:13px; font-weight:800; padding:6px 14px; border-radius:20px; color:#fff; white-space:nowrap; text-align:center; min-width:96px; }
+.hero-stat.naver { background:#03C75A; }
+.hero-stat.toss { background:#0064FF; }
+.total-line { text-align:right; font-size:13px; font-weight:700; color:#1A2E45; margin-bottom:14px; padding-right:4px; }
+
+/* 카드 그리드 */
+.card-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(320px,1fr)); gap:14px; margin-bottom:20px; }
+.card { background:#fff; border-radius:10px; overflow:hidden; border-top:5px solid #E91E63; box-shadow:0 2px 8px rgba(0,0,0,0.06); }
+.card-header { display:flex; align-items:center; padding:14px 16px; cursor:pointer; gap:10px; }
+.card-header:hover { background:#FAFAFA; }
+.tag { font-size:11px; font-weight:700; padding:2px 8px; border-radius:4px; flex-shrink:0; white-space:nowrap; }
+.tag-positive { background:#E8F5E9; color:#2E7D32; }
+.tag-negative { background:#FFEBEE; color:#C62828; }
+.tag-neutral { background:#F5F5F5; color:#757575; }
+.etf-name { flex:1; font-weight:600; font-size:14px; }
+.count { font-size:12px; color:#666; white-space:nowrap; }
+.arrow { font-size:10px; color:#999; transition:transform .2s; }
+.card.open .arrow { transform:rotate(180deg); }
+.card-summary { padding:0 16px 12px; font-size:13px; color:#555; }
+.card-detail { display:none; padding:0 16px 16px; border-top:1px solid #EEE; }
+.card.open .card-detail { display:block; }
+
+/* 댓글 */
+.comment { padding:10px 0; border-bottom:1px solid #F0F0F0; }
+.comment:last-child { border-bottom:none; }
+.comment-meta { display:flex; align-items:center; gap:8px; margin-bottom:4px; flex-wrap:wrap; }
+.badge { color:#fff; font-size:11px; padding:2px 7px; border-radius:4px; font-weight:500; }
+.author { font-size:12px; color:#333; font-weight:600; }
+.date { font-size:11px; color:#999; }
+.meta-stat { font-size:11px; color:#888; }
+.comment-title { font-size:13px; font-weight:700; color:#1A2E45; margin-bottom:2px; word-break:break-word; }
+.comment-body { font-size:13px; color:#444; word-break:break-word; }
+.more-note { text-align:center; padding:10px; font-size:12px; color:#999; }
+
+/* 검색바 */
+.search-bar { margin-bottom:14px; position:relative; }
+.search-input { width:100%; padding:12px 44px 12px 16px; border:2px solid #E0E6EB; border-radius:10px; font-size:14px; font-family:inherit; background:#fff; outline:none; transition:border-color .15s; -webkit-appearance:none; }
+.search-input:focus { border-color:#E91E63; }
+.search-icon { position:absolute; right:16px; top:50%; transform:translateY(-50%); font-size:16px; color:#999; pointer-events:none; }
+mark { background:#FFF59D; color:inherit; padding:0 2px; border-radius:3px; font-weight:700; }
+.no-results { text-align:center; padding:40px 20px; color:#999; font-size:14px; background:#fff; border-radius:10px; }
+
+/* 반응형 */
+@media (max-width:600px) {
+  body { padding:12px 8px; }
+  .hero { padding:14px 16px; gap:10px; }
+  .hero-title { font-size:16px; }
+  .hero-date { font-size:12px; }
+  .hero-dept { font-size:10px; padding:3px 9px; }
+  .hero-stat { font-size:11px; padding:5px 10px; min-width:78px; }
+  .total-line { font-size:11px; }
+  .search-input { padding:10px 38px 10px 14px; font-size:13px; }
+  .card-grid { grid-template-columns:1fr; gap:10px; }
+  .card-header { padding:12px 14px; }
+  .etf-name { font-size:13px; }
+  .comment-body { font-size:12px; }
+}
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- 1) 히어로 -->
+  <div class="hero">
+    <div class="hero-left">
+      <div class="hero-title">RISE ETF 일일 댓글 현황</div>
+      <div class="hero-meta">
+        <span class="hero-date">2026.12.22 (화)</span>
+        <span class="hero-dept">디지털마케팅본부</span>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <span class="hero-stat naver">네이버 16건</span>
+      <span class="hero-stat toss">토스 107건</span>
+    </div>
+  </div>
+
+  <div class="total-line" id="total-line">총 24종목 123건</div>
+
+  <!-- 2) 검색바 -->
+  <div class="search-bar">
+    <input type="search" id="search-input" class="search-input" placeholder="종목명·댓글 제목·본문 검색 (예: 미국배당, 수익률, 괴리율…)" autocomplete="off">
+    <span class="search-icon">🔍</span>
+  </div>
+
+  <!-- 3) 댓글 있는 종목 카드 -->
+  <div class="card-grid" id="card-grid">
+    
+        <div class="card">
+          <div class="card-header" onclick="this.parentElement.classList.toggle('open')">
+            <span class="tag tag-neutral">중립</span>
+            <span class="etf-name">RISE 코리아밸류업위클리고정커버드콜</span>
+            <span class="count">42건</span>
+            <span class="arrow">▼</span>
+          </div>
+          <div class="card-summary">투자자들은 배당 수익과 방어적 성격에 긍정적이나, 주가 변동성에 우려를 표하고 있다</div>
+          <div class="card-detail">
+            <div class="comment" data-search="코리아밸류업 커버드, 커버드 까는 사람들만 보시길 본주에 비해 커버드종목이 못따라가는건 당연한거고 장시간 수익대비해서도 낮은건 당연한거야. 단, 이 논리는 상승장일때만 적용된다고 보면된다. 예로 밸류 커버드 저번달 기준 평단가 13000원정도일때 하락장일때 본주 팔아서 생활비던 기타비용이던 충당한 사람있을까??? 반면 커버드 들고있는 사람은 분배금으로 충분히 유동성있게 잘사용했다. 그놈의 본주타령~ 본주 좋은거 누가 몰라? 하지만 요즘처럼 현금 씨가 말라서 물도 못타고 낑낑때면서 본주가 이미 많은 수익을 보고 있는것처럼 가정하고 커버드 까기 바쁘네. 커버드 장점은 어마어마해~ 수량만 확보하고 매달 수백,수천만원 분배금 받는 사람은 그돈으로 다른 본주도 사보고 지수도 사놓고 커버드 수량도 늘리고 많은것을 할수있고 새로산 종목이 수익나면 수익실현도하고 계좌가 점점 풍성해지고 시드도 커진다. 국장이나 미장에서 대부분 손실이고 물려있으면서 커버드 까고 상승장에서 못따라 간다는 과거 차트 논리로 나대는건 아니자나? 각종목이 얼마나 상승할지도 모르고 그릇도 작은 주린이들이 수익 20-30%만 나도 차익실현 할애들이 할소리는 아닌듯해. 커버드 수천 수만주 들고있는 사람들이 오히려 개별종목도 큰수익 날때까지 기다리는게 다반사지. 나도 개별,지수,레버리지,국장 미장 다해보고 결국은 커버드가 안정성이 좋아서 80%비중으로 커버드하고 20%현금보유하고 커버드에서 나온 분배금으로 개별종목 미장 종목 돌리는데 개별종목 미장종목 -되더라도 흔들리지 않더라. 커버드에서 나온 분배금으로 다음달에 수량 늘리면서 기다릴수 있거든. 반면 개별 중목 지수종목에서 -인사람 손절하고 다른 종목으로 갈아탈수있어?? 다른종목은 오른다는 확신있고??? 이게 커버드의 가치야!!! 꾸준한 현금 흐름!! 나도 겨우 커버드 4종목에서 분배금 월 380-430 사이로 받고있지만 주식시작해서 사보고 싶은거 사보고 인내심 가지고 차곡차곡 수익 실현해가니까 주식이 잼있다.">
+              <div class="comment-meta">
+                <span class="badge" style="background:#03C75A">네이버</span>
+                <span class="author">충*******비</span>
+                <span class="date">2026.12.22</span> <span class="meta-stat">❤️ 13</span> <span class="meta-stat">👁 337</span>
+              </div>
+              <div class="comment-title">코리아밸류업 커버드, 커버드 까는 사람들만 보시길</div>
+              <div class="comment-body">본주에 비해 커버드종목이 못따라가는건 당연한거고 장시간 수익대비해서도 낮은건 당연한거야. 단, 이 논리는 상승장일때만 적용된다고 보면된다. 예로 밸류 커버드 저번달 기준 평단가 13000원정도일때 하락장일때 본주 팔아서 생활비던 기타비용이던 충당한 사람있을까??? 반면 커버드 들고있는 사람은 분배금으로 충분히 유동성있게 잘사용했다. 그놈의 본주타령~ 본주 좋은거 누가 몰라? 하지만 요즘처럼 현금 씨가 말라서 물도 못타고 낑낑때면서 본주가 이미 많은 수익을 보고 있는것처럼 가정하고 커버드 까기 바쁘네. 커버드 장점은 어마어마해~ 수량만 확보하고 매달 수백,수천만원 분배금 받는 사람은 그돈으로 다른 본주도 사보고 지수도 사놓고 커버드 수량도 늘리고 많은것을 할수있고 새로산 종목이 수익나면 수익실현도하고 계좌가 점점 풍성해지고 시드도 커진다. 국장이나 미장에서 대부분 손실이고 물려있으면서 커버드 까고 상승장에서 못따라 간다는 과거 차트 논리로 나대는건 아니자나? 각종목이 얼마나 상승할지도 모르고 그릇도 작은 주린이들이 수익 20-30%만 나도 차익실현 할애들이 할소리는 아닌듯해. 커버드 수천 수만주 들고있는 사람들이 오히려 개별종목도 큰수익 날때까지 기다리는게 다반사지. 나도 개별,지수,레버리지,국장 미장 다해보고 결국은 커버드가 안정성이 좋아서 80%비중으로 커버드하고 20%현금보유하고 커버드에서 나온 분배금으로 개별종목 미장 종목 돌리는데 개별종목 미장종목 -되더라도 흔들리지 않더라. 커버드에서 나온 분배금으로 다음달에 수량 늘리면서 기다릴수 있거든. 반면 개별 중목 지수종목에서 -인사람 손절하고 다른 종목으로 갈아탈수있어?? 다른종목은 오른다는 확신있고??? 이게 커버드의 가치야!!! 꾸준한 현금 흐름!! 나도 겨우 커버드 4종목에서 분배금 월 380-430 사이로 받고있지만 주식시작해서 사보고 싶은거 사보고 인내심 가지고 차곡차곡 수익 실현해가니까 주식이 잼있다.</div>
+            </div>
+            <div class="comment" data-search="진짜 찐이다. 구성종목 밸런스가 굿입니다. 삼전,SK하이닉스 비중이 32%인데 방어를 잘 해주네~~ 화이팅입니다.^^">
+              <div class="comment-meta">
+                <span class="badge" style="background:#03C75A">네이버</span>
+                <span class="author">황***7</span>
+                <span class="date">2026.12.22</span> <span class="meta-stat">❤️ 3</span> <span class="meta-stat">👁 41</span>
+              </div>
+              <div class="comment-title">진짜 찐이다.</div>
+              <div class="comment-body">구성종목 밸런스가 굿입니다. 삼전,SK하이닉스 비중이 32%인데 방어를 잘 해주네~~ 화이팅입니다.^^</div>
+            </div>
+            <div class="comment" data-search="꾸준히 모아가야겠다 경제적자유를 위해">
+              <div class="comment-meta">
+                <span class="badge" style="background:#03C75A">네이버</span>
+                <span class="author">헷</span>
+                <span class="date">2026.12.22</span> <span class="meta-stat">❤️ 2</span> <span class="meta-stat">👁 33</span>
+              </div>
+              <div class="comment-title">꾸준히 모아가야겠다</div>
+              <div class="comment-body">경제적자유를 위해</div>
+            </div>
+            <div class="comment" data-search="외국인 정말 대단함 아주 그냥 야금야금 던지면서 국장을 박살 내는중 거의 모 신처럼 행사 하시내">
+              <div class="comment-meta">
+                <span class="badge" style="background:#03C75A">네이버</span>
+                <span class="author">강*******장</span>
+                <span class="date">2026.12.22</span> <span class="meta-stat">❤️ 2</span> <span class="meta-stat">👁 30</span>
+              </div>
+              <div class="comment-title">외국인 정말 대단함</div>
+              <div class="comment-body">아주 그냥 야금야금 던지면서 국장을 박살 내는중 거의 모 신처럼 행사 하시내</div>
+            </div>
+            <div class="comment" data-search="알고보니까 커버드콜이 최고의 배당+성장주였다는  나도 예전에 3년전에 커버드콜은 원금 갈아서 주는거라믿고 지켜보고있었는데 3년간 지켜보니 확신이 듭니다 그중에서도 이종목이 배당제일많이 주는거라 선택했네요  이건 배당과 성장을 골고루추구하면서.. 세금혜택까지 주는거라는걸요.  믿지않을거라면 여기와서 분탕질 치지 말것이고 믿는다면 지금 저점일때 분할매수해서  계속 분배금 재투자한다면 새로운 인생을 살것이라">
+              <div class="comment-meta">
+                <span class="badge" style="background:#0064FF">토스</span>
+                <span class="author">거****람</span>
+                <span class="date">2026.12.22</span> <span class="meta-stat">❤️ 20</span>
+              </div>
+              
+              <div class="comment-body">알고보니까<br>커버드콜이 최고의 배당+성장주였다는<br><br>나도 예전에 3년전에<br>커버드콜은 원금 갈아서 주는거라믿고<br>지켜보고있었는데<br>3년간 지켜보니 확신이 듭니다<br>그중에서도 이종목이 배당제일많이 주는거라<br>선택했네요<br><br>이건 배당과 성장을 골고루추구하면서..<br>세금혜택까지 주는거라는걸요.<br><br>믿지않을거라면 여기와서 분탕질 치지 말것이고<br>믿는다면<br>지금 저점일때 분할매수해서 <br>계속 분배금 재투자한다면<br>새로운 인생을 살것이라</div>
+            </div>
+            <div class="comment" data-search="가보즈아">
+              <div class="comment-meta">
+                <span class="badge" style="background:#0064FF">토스</span>
+                <span class="author">성*******r</span>
+                <span class="date">2026.12.22</span> <span class="meta-stat">❤️ 19</span>
+              </div>
+              
+              <div class="comment-body">가보즈아</div>
+            </div>
+            <div class="comment" data-search="이런저런 걱정에 자다가도 잠이 깹니다. 열심히 살아온듯한데. .  3년뒤에는 꼭. . 분배금 받으면서..하고싶은거하면서 살고싶습니다. 하고싶은것 하는것보다..하고싶지않은걸 안하는게 맞는것같습니다.">
+              <div class="comment-meta">
+                <span class="badge" style="background:#0064FF">토스</span>
+                <span class="author">3****어</span>
+                <span class="date">2026.12.22</span> <span class="meta-stat">❤️ 17</span>
+              </div>
+              
+              <div class="comment-body">이런저런 걱정에 자다가도 잠이 깹니다.<br>열심히 살아온듯한데. .  3년뒤에는 꼭. . 분배금 받으면서..하고싶은거하면서 살고싶습니다.<br>하고싶은것 하는것보다..하고싶지않은걸 안하는게 맞는것같습니다.</div>
+            </div>
+            <div class="comment" data-search="딱 두달전. 그때 코벨지수가 지금보다  오히려약간 높았었을때야. 그때 1525주가 있었고 분배금은 두번 받고 평가손익이 1000만이었어. 그런데 오늘 기준으로 보니 2200주에 분배금은 4번 받았는데 평가손익이 890만이야. 그걸로 봤을때 확실히 장투로가면 분배금이 원금을 따라잡을때가 오고 그때부터는 자판기라는게 확인이 서네.">
+              <div class="comment-meta">
+                <span class="badge" style="background:#0064FF">토스</span>
+                <span class="author">행*******3</span>
+                <span class="date">2026.12.22</span> <span class="meta-stat">❤️ 15</span>
+              </div>
+              
+              <div class="comment-body">딱 두달전. 그때 코벨지수가 지금보다  오히려약간 높았었을때야. 그때 1525주가 있었고 분배금은 두번 받고 평가손익이 1000만이었어. 그런데 오늘 기준으로 보니 2200주에 분배금은 4번 받았는데 평가손익이 890만이야. 그걸로 봤을때 확실히 장투로가면 분배금이 원금을 따라잡을때가 오고 그때부터는 자판기라는게 확인이 서네.</div>
+            </div>
+            <div class="comment" data-search="오늘 현차랑 금융주들이 멱살 잡고 버티는중이네요… 이렇게 하루하루 버티다 보면 삼전닉스가 또 끌고 올라갈겁니다 ㅎㅎ 언제가 저점인지 모르니 올라서 아쉬워 하지 마시고 소량으로 분할매수하세요 -!!!">
+              <div class="comment-meta">
+                <span class="badge" style="background:#0064FF">토스</span>
+                <span class="author">배**루</span>
+                <span class="date">2026.12.22</span> <span class="meta-stat">❤️ 14</span>
+              </div>
+              
+              <div class="comment-body">오늘 현차랑 금융주들이 멱살 잡고 버티는중이네요… 이렇게 하루하루 버티다 보면 삼전닉스가 또 끌고 올라갈겁니다 ㅎㅎ 언제가 저점인지 모르니 올라서 아쉬워 하지 마시고 소량으로 분할매수하세요 -!!!</div>
+            </div>
+            <div class="comment" data-search="10년동안 계속 구매예정">
+              <div class="comment-meta">
+                <span class="badge" style="background:#0064FF">토스</span>
+                <span class="author">뉴*란</span>
+                <span class="date">2026.12.22</span> <span class="meta-stat">❤️ 11</span>
+              </div>
+              
+              <div class="comment-body">10년동안 계속 구매예정</div>
+            </div>
+            <div class="comment" data-search="최저점 매수를 위해 일단 평단부터 다시 정리하고 당분간은 관망하려고 합니다  상승 흐름이 이어질 것으로 예상되는 만큼 무리하게 추격 매수하기보다는 배당락 이후 주가 조정 시점을 기다렸다가 재진입하겠습니다  배당락 때 다시 찾아뵙겠습니다">
+              <div class="comment-meta">
+                <span class="badge" style="background:#0064FF">토스</span>
+                <span class="author">주*보</span>
+                <span class="date">2026.12.22</span> <span class="meta-stat">❤️ 10</span>
+              </div>
+              
+              <div class="comment-body">최저점 매수를 위해 일단 평단부터 다시 정리하고 당분간은 관망하려고 합니다<br><br>상승 흐름이 이어질 것으로 예상되는 만큼 무리하게 추격 매수하기보다는 배당락 이후 주가 조정 시점을 기다렸다가 재진입하겠습니다<br><br>배당락 때 다시 찾아뵙겠습니다</div>
+            </div>
+            <div class="comment" data-search="돈 들어 오면 꼭 올라 ㅋㅋ">
+              <div class="comment-meta">
+                <span class="badge" style="background:#0064FF">토스</span>
+                <span class="author">꼬*꼼</span>
+                <span class="date">2026.12.22</span> <span class="meta-stat">❤️ 10</span>
+              </div>
+              
+              <div class="comment-body">돈 들어 오면 꼭 올라 ㅋㅋ</div>
+            </div>
+            <div class="comment" data-search="조금이라도 더 사고싶은데 좀기다렸다사야겟내요 배당락일이나 좀내려갓을때">
+              <div class="comment-meta">
+                <span class="badge" style="background:#0064FF">토스</span>
+                <span class="author">주*****로</span>
+                <span class="date">2026.12.22</span> <span class="meta-stat">❤️ 8</span>
+              </div>
+              
+              <div class="comment-body">조금이라도 더 사고싶은데 좀기다렸다사야겟내요 배당락일이나 좀내려갓을때</div>
+            </div>
+            <div class="comment" data-search="코덱스200은 11월 시작시점 주가 대비 대략 -13.47%로 하향된 상태이다.  QQQ는 대략 -0.23%정도로 거의 11월 시작시점 주가를 회복했다.   이런 시기에 분배금들이 어떤 변화를 일으키는지를 보면, 성향을 파악하는데 도움이 될것이다.  왜 이걸 할까? 막연한 두려움은 가장 잘못된 판단을 야기할 가능성이 높다.  막연히 분배금 폭락하면 어떡해? 라고 생각하기 보다는 실제 수치를 보자.   먼저 Kodex200커버드콜과 Rise코리아밸류업커버드콜은 특별배당이 포함되어서 판단하기는 힘드나, 이런 시기에도 분배금의 지속성이 꾸준히 담보되고 있다는 측면에서는 긍정적이다.  내년 1월에도 이 상태가 지속된다면 제대로된 운용사의 성향을 알수 있을것이다. 주가가 반등한다면, 다음 기회에....  QQQ기반 미국커버드콜은 주가가 시원찮으니 분배금도 시원찮기는 하지만, 변동폭이 상당히 적다.  단지 이번 급등하기 전에 받은 분배금이라, 주가가 꽤 하락한 상태를 감안하면, QQQ기반 커버드콜들은 분배금이 급작스럽게 하락되지는 않고, 완충력을 보여준다.  지금까지 분배금흐름을 보면 알수 있다.  JEPQ는 다른 커버드콜과(ELN)는 좀 다른 방식으로서 하락구간에 분배금이 오히려 증가하는 장점이 있다.  반면, 상승구간에는 분배금이 고만고만하다.  QQQ기반 커버드콜은 보유기간이 길기도 하고, 코스피보다는 안정적인 우상향 추세라 하락구간에도 평단분배율이 시가분배율에 비해 크게 처지지 않았다.   1월 기대치는 말그대로 기대치이다. 분배금 예측은 거의 불가능하다.  주가가 어떻게 될지도 모르고, 옵션을 얼마나 잘 판매할지도 모르고, 운용사가 최종적으로 얼마줄지는 운용사 재량이니....  어쨌든, 주가가 크게 튀지 않는다는 전제하에 보수적으로 잡아보았다.  주가가 의미있게 상승한다면, 타겟방식의 커버드콜 분배금부터 의미있게 상승하기 시작할것이고, 변동성마저 주어진다면 고정방식의 커버드콜도 다시 분배금이 튈수도 있다.   [정리] 이 데이터들로 알수 있는것은 주가가 장기간 하락추세가 계속된다면 분배금도 따라가겠지만, 단기적인 등락에는 주가흐름과 분배금이 반드시 일치하지는 않는다는 것이다.  분배금을 수령하는 투자자(특히 은퇴자) 입장에서 가장 중요한 것은 분배금의 안전-지속성이다. 실제 운용해보면 주가가 하락했다고 해서, 급작스럽게 분배금이 변동성을 보이거나 폭락하는 양상은 나타나지는 않는다. 운용사에서도 최대한 이런 변동성을 완충하기 위해 갖은 스킬(?)을 동원할것이다. 그러나, 장기간 하락이 지속되면 어쩔수 없이 분배금도 하향을 가르키겠지만, 커버드콜배당주의 목적,취지를 생각하면, 그에 충실히 운용하려 노력하는 것이 보인다.  [단, 고정방식은 상품의 성향상 fluctuation이 있을수 밖에 없다. 변동성을 따라가니...]  상기 내용은 그냥 개인의 기대를 늘어놓은 것이고, 전문적인 분석이 아님을 알려드린다.  [추신] 은퇴자 포트폴리오 관점에서,  셀프 스터디,동기부여를 위한 일기이므로, 거슬리거나 번거로운분은 굳이 댓글 달지 말고, 차단하시기 바랍니다. 안보면 됩니다.  의견 다르면 의견을 내세요. 고수인척 빙의해서 매너 없이 비꼬지 말고... 투자 권유가 아닌 개인적인 인사이트입니다.  또한, 언급된 자료는 개인적으로 추출한 자료이므로 이에 대해 책임지지 않습니다. 아래 데이터 수치는 업데이트가 지속적으로 이루어지니 수치가 계속 변동될수 있습니다.">
+              <div class="comment-meta">
+                <span class="badge" style="background:#0064FF">토스</span>
+                <span class="author">S********a</span>
+                <span class="date">2026.12.22</span> <span class="meta-stat">❤️ 8</span>
+              </div>
+              
+              <div class="comment-body">코덱스200은 11월 시작시점 주가 대비 대략 -13.47%로 하향된 상태이다. <br>QQQ는 대략 -0.23%정도로 거의 11월 시작시점 주가를 회복했다. <br><br>이런 시기에 분배금들이 어떤 변화를 일으키는지를 보면, 성향을 파악하는데 도움이 될것이다. <br>왜 이걸 할까?<br>막연한 두려움은 가장 잘못된 판단을 야기할 가능성이 높다. <br>막연히 분배금 폭락하면 어떡해? 라고 생각하기 보다는 실제 수치를 보자. <br><br>먼저 Kodex200커버드콜과 Rise코리아밸류업커버드콜은 특별배당이 포함되어서 판단하기는 힘드나, 이런 시기에도 분배금의 지속성이 꾸준히 담보되고 있다는 측면에서는 긍정적이다. <br>내년 1월에도 이 상태가 지속된다면 제대로된 운용사의 성향을 알수 있을것이다.<br>주가가 반등한다면, 다음 기회에....<br><br>QQQ기반 미국커버드콜은 주가가 시원찮으니 분배금도 시원찮기는 하지만, 변동폭이 상당히 적다. <br>단지 이번 급등하기 전에 받은 분배금이라, 주가가 꽤 하락한 상태를 감안하면, QQQ기반 커버드콜들은 분배금이 급작스럽게 하락되지는 않고, 완충력을 보여준다. <br>지금까지 분배금흐름을 보면 알수 있다. <br>JEPQ는 다른 커버드콜과(ELN)는 좀 다른 방식으로서 하락구간에 분배금이 오히려 증가하는 장점이 있다. <br>반면, 상승구간에는 분배금이 고만고만하다. <br>QQQ기반 커버드콜은 보유기간이 길기도 하고, 코스피보다는 안정적인 우상향 추세라 하락구간에도 평단분배율이 시가분배율에 비해 크게 처지지 않았다. <br><br>1월 기대치는 말그대로 기대치이다.<br>분배금 예측은 거의 불가능하다. <br>주가가 어떻게 될지도 모르고, 옵션을 얼마나 잘 판매할지도 모르고, 운용사가 최종적으로 얼마줄지는 운용사 재량이니....<br><br>어쨌든, 주가가 크게 튀지 않는다는 전제하에 보수적으로 잡아보았다. <br>주가가 의미있게 상승한다면, 타겟방식의 커버드콜 분배금부터 의미있게 상승하기 시작할것이고, 변동성마저 주어진다면 고정방식의 커버드콜도 다시 분배금이 튈수도 있다. <br><br>[정리]<br>이 데이터들로 알수 있는것은 주가가 장기간 하락추세가 계속된다면 분배금도 따라가겠지만, 단기적인 등락에는 주가흐름과 분배금이 반드시 일치하지는 않는다는 것이다.<br><br>분배금을 수령하는 투자자(특히 은퇴자) 입장에서 가장 중요한 것은 분배금의 안전-지속성이다.<br>실제 운용해보면 주가가 하락했다고 해서, 급작스럽게 분배금이 변동성을 보이거나 폭락하는 양상은 나타나지는 않는다. 운용사에서도 최대한 이런 변동성을 완충하기 위해 갖은 스킬(?)을 동원할것이다.<br>그러나, 장기간 하락이 지속되면 어쩔수 없이 분배금도 하향을 가르키겠지만, 커버드콜배당주의 목적,취지를 생각하면, 그에 충실히 운용하려 노력하는 것이 보인다. <br>[단, 고정방식은 상품의 성향상 fluctuation이 있을수 밖에 없다. 변동성을 따라가니...]<br><br>상기 내용은 그냥 개인의 기대를 늘어놓은 것이고, 전문적인 분석이 아님을 알려드린다.<br><br>[추신]<br>은퇴자 포트폴리오 관점에서,  셀프 스터디,동기부여를 위한 일기이므로, 거슬리거나 번거로운분은 굳이 댓글 달지 말고, 차단하시기 바랍니다. 안보면 됩니다. <br>의견 다르면 의견을 내세요. 고수인척 빙의해서 매너 없이 비꼬지 말고...<br>투자 권유가 아닌 개인적인 인사이트입니다. <br>또한, 언급된 자료는 개인적으로 추출한 자료이므로 이에 대해 책임지지 않습니다.<br>아래 데이터 수치는 업데이트가 지속적으로 이루어지니 수치가 계속 변동될수 있습니다.</div>
+            </div>
+            <div class="comment" data-search="1억만 넣어도 배당 수익 미쳤는데?">
+              <div class="comment-meta">
+                <span class="badge" style="background:#0064FF">토스</span>
+                <span class="author">악***매</span>
+                <span class="date">2026.12.22</span> <span class="meta-stat">❤️ 7</span>
+              </div>
+              
+              <div class="comment-body">1억만 넣어도 배당 수익 미쳤는데?</div>
+            </div>
+            <div class="comment" data-search="다른 커버드콜의 2배 수준이네..">
+              <div class="comment-meta">
+                <span class="badge" style="background:#0064FF">토스</span>
+                <span class="author">최**님</span>
+                <span class="date">2026.12.22</span> <span class="meta-stat">❤️ 6</span>
+              </div>
+              
+              <div class="comment-body">다른<br>커버드콜의 2배 수준이네..</div>
+            </div>
+            <div class="comment" data-search="기록 남기기  배당금 220만원  추매 / 7890 / 만주 목표">
+              <div class="comment-meta">
+                <span class="badge" style="background:#0064FF">토스</span>
+                <span class="author">창*******3</span>
+                <span class="date">2026.12.22</span> <span class="meta-stat">❤️ 6</span>
+              </div>
+              
+              <div class="comment-body">기록 남기기<br> 배당금 220만원  추매 / 7890 / 만주 목표</div>
+            </div>
+            <div class="comment" data-search="13,423 710/5000 할 수 있댜!!!">
+              <div class="comment-meta">
+                <span class="badge" style="background:#0064FF">토스</span>
+                <span class="author">배***1</span>
+                <span class="date">2026.12.22</span> <span class="meta-stat">❤️ 6</span>
+              </div>
+              
+              <div class="comment-body">13,423<br>710/5000<br>할 수 있댜!!!</div>
+            </div>
+            <div class="comment" data-search="2210/3000주 평가손익 마 24.4퍼">
+              <div class="comment-meta">
+                <span class="badge" style="background:#0064FF">토스</span>
+                <span class="author">행*******3</span>
+                <span class="date">2026.12.22</span> <span class="meta-stat">❤️ 6</span>
+              </div>
+              
+              <div class="comment-body">2210/3000주 평가손익 마 24.4퍼</div>
+            </div>
+            <div class="comment" data-search="방어력 좋다 너?">
+              <div class="comment-meta">
+                <span class="badge" style="background:#0064FF">토스</span>
+                <span class="author">손**2</span>
+                <span class="date">2026.12.22</span> <span class="meta-stat">❤️ 5</span>
+              </div>
+              
+              <div class="comment-body">방어력 좋다 너?</div>
+            </div>
+            <div class="comment" data-search="더 가즈아">
+              <div class="comment-meta">
+                <span class="badge" style="background:#0064FF">토스</span>
+                <span class="author">아**컴</span>
+                <span class="date">2026.12.22</span> <span class="meta-stat">❤️ 5</span>
+              </div>
+              
+              <div class="comment-body">더 가즈아</div>
+            </div>
+            <div class="comment" data-search="매일 1.5%씩만 올라보자…">
+              <div class="comment-meta">
+                <span class="badge" style="background:#0064FF">토스</span>
+                <span class="author">배**루</span>
+                <span class="date">2026.12.22</span> <span class="meta-stat">❤️ 5</span>
+              </div>
+              
+              <div class="comment-body">매일 1.5%씩만 올라보자…</div>
+            </div>
+            <div class="comment" data-search="첫진입 9월8일 평탄 18100원. 현 평탄 16195원. 평탄 2000원 내리는게 이래 힘들구만. 수량이 2000주가 넘어가니까 왠만큼 추매해도 평탄은 몇십원 내려가네 크. 이번달 385주 추매함. 맘같으면 3850주 사고픈데 돈이 없네 ㅋㅋ">
+              <div class="comment-meta">
+                <span class="badge" style="background:#0064FF">토스</span>
+                <span class="author">행*******3</span>
+                <span class="date">2026.12.22</span> <span class="meta-stat">❤️ 4</span>
+              </div>
+              
+              <div class="comment-body">첫진입 9월8일 평탄 18100원. 현 평탄 16195원. 평탄 2000원 내리는게 이래 힘들구만. 수량이 2000주가 넘어가니까 왠만큼 추매해도 평탄은 몇십원 내려가네 크. 이번달 385주 추매함. 맘같으면 3850주 사고픈데 돈이 없네 ㅋㅋ</div>
+            </div>
+            <div class="comment" data-search="현대가 맨날 발목만 잡더니 오늘은 날라댕기네">
+              <div class="comment-meta">
+                <span class="badge" style="background:#0064FF">토스</span>
+                <span class="author">독******6</span>
+                <span class="date">2026.12.22</span> <span class="meta-stat">❤️ 4</span>
+              </div>
+              
+              <div class="comment-body">현대가 맨날 발목만 잡더니 오늘은 날라댕기네</div>
+            </div>
+            <div class="comment" data-search="오늘은 현대.기아 덕을 좀보는구나">
+              <div class="comment-meta">
+                <span class="badge" style="background:#0064FF">토스</span>
+                <span class="author">행*******3</span>
+                <span class="date">2026.12.22</span> <span class="meta-stat">❤️ 4</span>
+              </div>
+              
+              <div class="comment-body">오늘은 현대.기아 덕을 좀보는구나</div>
+            </div>
+            <div class="comment" data-search="방어 잘하네">
+              <div class="comment-meta">
+                <span class="badge" style="background:#0064FF">토스</span>
+                <span class="author">행*******3</span>
+                <span class="date">2026.12.22</span> <span class="meta-stat">❤️ 3</span>
+              </div>
+              
+              <div class="comment-body">방어 잘하네</div>
+            </div>
+            <div class="comment" data-search="추매요~">
+              <div class="comment-meta">
+                <span class="badge" style="background:#0064FF">토스</span>
+                <span class="author">루***요</span>
+                <span class="date">2026.12.22</span> <span class="meta-stat">❤️ 2</span>
+              </div>
+              
+              <div class="comment-body">추매요~</div>
+            </div>
+            <div class="comment" data-search="오늘도10주 줍줍">
+              <div class="comment-meta">
+                <span class="badge" style="background:#0064FF">토스</span>
+                <span class="author">인******네</span>
+                <span class="date">2026.12.22</span> <span class="meta-stat">❤️ 2</span>
+              </div>
+              
+              <div class="comment-body">오늘도10주 줍줍</div>
+            </div>
+            <div class="comment" data-search="2250/3000주. 평가손익 -25.1%">
+              <div class="comment-meta">
+                <span class="badge" style="background:#0064FF">토스</span>
+                <span class="author">행*******3</span>
+                <span class="date">2026.12.22</span> <span class="meta-stat">❤️ 2</span>
+              </div>
+              
+              <div class="comment-body">2250/3000주. 평가손익 -25.1%</div>
+            </div>
+            <div class="comment" data-search="현기가 요즘 살려주는군.">
+              <div class="comment-meta">
+                <span class="badge" style="background:#0064FF">토스</span>
+                <span class="author">행*******3</span>
+                <span class="date">2026.12.22</span> <span class="meta-stat">❤️ 2</span>
+              </div>
+              
+              <div class="comment-body">현기가 요즘 살려주는군.</div>
+            </div>
+            <div class="comment" data-search="보통 수량 채우기 전 까지 그냥 수량만 보고 돈 생기면 매수 하시나요? 아니면 평단관리 하면서 덜 올랐을 때 매수들 하시남">
+              <div class="comment-meta">
+                <span class="badge" style="background:#0064FF">토스</span>
+                <span class="author">박*러</span>
+                <span class="date">2026.12.22</span> <span class="meta-stat">❤️ 2</span>
+              </div>
+              
+              <div class="comment-body">보통 수량 채우기 전 까지 그냥 수량만 보고 돈 생기면 매수 하시나요? 아니면 평단관리 하면서 덜 올랐을 때 매수들 하시남</div>
+            </div>
+            <div class="comment" data-search="분배금 넘 많네. 제 살 깍아먹기가 과도하지는 않을까?  오늘 소량 담아보긴 함.">
+              <div class="comment-meta">
+                <span class="badge" style="background:#0064FF">토스</span>
+                <span class="author">택*원</span>
+                <span class="date">2026.12.22</span> <span class="meta-stat">❤️ 1</span>
+              </div>
+              
+              <div class="comment-body">분배금 넘 많네.<br>제 살 깍아먹기가 과도하지는 않을까?<br><br>오늘 소량 담아보긴 함.</div>
+            </div>
+            <div class="comment" data-search="주가떨어지는거 버티고 이자 받아야하는데 지금 첫걸음이라..  마음이 무겁고 너무 힘듭니다.. 진짜 시행이 되는건지 진짜 달에 100만원정도 이자를 받을수있는건지..  선배님들 조언부탁드립니다. 아직 주가떨어지는게 그게 정신적으로 마음에서 못잡았습니다.. 아너무힘드네요 진짜로.. 조언 부탁드려요 할수있을까요?">
+              <div class="comment-meta">
+                <span class="badge" style="background:#0064FF">토스</span>
+                <span class="author">병*****환</span>
+                <span class="date">2026.12.22</span> <span class="meta-stat">❤️ 1</span>
+              </div>
+              
+              <div class="comment-body">주가떨어지는거 버티고 이자 받아야하는데<br>지금 첫걸음이라..<br><br>마음이 무겁고 너무 힘듭니다..<br>진짜 시행이 되는건지 진짜 달에 100만원정도 이자를 받을수있는건지..<br><br>선배님들 조언부탁드립니다.<br>아직 주가떨어지는게 그게 정신적으로 마음에서 못잡았습니다.. 아너무힘드네요 진짜로..<br>조언 부탁드려요 할수있을까요?</div>
+            </div>
+            <div class="comment" data-search="볼수록신기하네 이게 지속 가능할런지...,">
+              <div class="comment-meta">
+                <span class="badge" style="background:#0064FF">토스</span>
+                <span class="author">거****람</span>
+                <span class="date">2026.12.22</span> <span class="meta-stat">❤️ 1</span>
+              </div>
+              
+              <div class="comment-body">볼수록신기하네<br>이게 지속 가능할런지...,</div>
+            </div>
+            <div class="comment" data-search="추매 못했는데 너무 올라버렸네영🤣">
+              <div class="comment-meta">
+                <span class="badge" style="background:#0064FF">토스</span>
+                <span class="author">곰**아</span>
+                <span class="date">2026.12.22</span> <span class="meta-stat">❤️ 1</span>
+              </div>
+              
+              <div class="comment-body">추매 못했는데 너무 올라버렸네영🤣</div>
+            </div>
+            <div class="comment" data-search="다들 평단은 무시하고 주식수늘려서 분배금받는데 목적을 두시나요?">
+              <div class="comment-meta">
+                <span class="badge" style="background:#0064FF">토스</span>
+                <span class="author">똑******6</span>
+                <span class="date">2026.12.22</span> <span class="meta-stat">❤️ 1</span>
+              </div>
+              
+              <div class="comment-body">다들 평단은 무시하고 주식수늘려서 분배금받는데 목적을 두시나요?</div>
+            </div>
+            <div class="comment" data-search="가격 넘 좋네요. 원화 파킹 하던 거 좀 빼 왔어여">
+              <div class="comment-meta">
+                <span class="badge" style="background:#0064FF">토스</span>
+                <span class="author">레***아</span>
+                <span class="date">2026.12.22</span> <span class="meta-stat">❤️ 1</span>
+              </div>
+              
+              <div class="comment-body">가격 넘 좋네요. 원화 파킹 하던 거 좀 빼 왔어여</div>
+            </div>
+            <div class="comment" data-search="내일 내 평단오냐?">
+              <div class="comment-meta">
+                <span class="badge" style="background:#0064FF">토스</span>
+                <span class="author">재********6</span>
+                <span class="date">2026.12.22</span>
+              </div>
+              
+              <div class="comment-body">내일 내 평단오냐?</div>
+            </div>
+            <div class="comment" data-search="12월투자늦게해서 1월배당금은 못받겠죠?">
+              <div class="comment-meta">
+                <span class="badge" style="background:#0064FF">토스</span>
+                <span class="author">병*****환</span>
+                <span class="date">2026.12.22</span>
+              </div>
+              
+              <div class="comment-body">12월투자늦게해서 1월배당금은 못받겠죠?</div>
+            </div>
+            <div class="comment" data-search="미국이 중국에 반도체 수출 규제 한다고 중국이 기술 안훔칠까 자국 회사들만 잡아먹는 꼴일듯">
+              <div class="comment-meta">
+                <span class="badge" style="background:#0064FF">토스</span>
+                <span class="author">창*******3</span>
+                <span class="date">2026.12.22</span>
+              </div>
+              
+              <div class="comment-body">미국이 중국에 반도체 수출 규제 한다고 중국이 기술 안훔칠까 자국 회사들만 잡아먹는 꼴일듯</div>
+            </div>
+            <div class="comment" data-search="ISA계좌 일년정도 남았는데 사두되나용..?…">
+              <div class="comment-meta">
+                <span class="badge" style="background:#0064FF">토스</span>
+                <span class="author">슬****님</span>
+                <span class="date">2026.12.22</span>
+              </div>
+              
+              <div class="comment-body">ISA계좌 일년정도 남았는데 사두되나용..?…</div>
+            </div>
+            <div class="comment" data-search="오늘은 지수 상승에 한참 못따라왔네. 오전까지만해도 잘 따라오더니. 아쉽구만.">
+              <div class="comment-meta">
+                <span class="badge" style="background:#0064FF">토스</span>
+                <span class="author">행*******3</span>
+                <span class="date">2026.12.22</span>
+              </div>
+              
+              <div class="comment-body">오늘은 지수 상승에 한참 못따라왔네. 오전까지만해도 잘 따라오더니. 아쉽구만.</div>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header" onclick="this.parentElement.classList.toggle('open')">
+            <span class="tag tag-neutral">중립</span>
+            <span class="etf-name">RISE 현대차고정피지컬AI</span>
+            <span class="count">37건</span>
+            <span class="arrow">▼</span>
+          </div>
+          <div class="card-summary">혼합된 반응, 일부 기대와 매도 우려 공존</div>
+          <div class="card-detail">
+            <div class="comment" data-search="3시함가자 ........">
+              <div class="comment-meta">
+                <span class="badge" style="background:#03C75A">네이버</span>
+                <span class="author">아***아</span>
+                <span class="date">2026.12.22</span> <span class="meta-stat">👁 2</span>
+              </div>
+              <div class="comment-title">3시함가자</div>
+              <div class="comment-body">........</div>
+            </div>
+            <div class="comment" data-search="-40 아직 멀었다.">
+              <div class="comment-meta">
+                <span class="badge" style="background:#0064FF">토스</span>
+                <span class="author">가**주</span>
+                <span class="date">2026.12.22</span> <span class="meta-stat">❤️ 14</span>
+              </div>
+              
+              <div class="comment-body">-40<br>아직 멀었다.</div>
+            </div>
+            <div class="comment" data-search="14층언제오노">
+              <div class="comment-meta">
+                <span class="badge" style="background:#0064FF">토스</span>
+                <span class="author">주****이</span>
+                <span class="date">2026.12.22</span> <span class="meta-stat">❤️ 8</span>
+              </div>
+              
+              <div class="comment-body">14층언제오노</div>
+            </div>
+            <div class="comment" data-search="파시는물량 잘잡고 갑니다 ㅋㅋ 산타랠리 시작일텐데. 이걸 고맙게 팔아주시네. 수량 늘려야지!!">
+              <div class="comment-meta">
+                <span class="badge" style="background:#0064FF">토스</span>
+                <span class="author">산*****이</span>
+                <span class="date">2026.12.22</span> <span class="meta-stat">❤️ 7</span>
+              </div>
+              
+              <div class="comment-body">파시는물량 잘잡고 갑니다 ㅋㅋ<br>산타랠리 시작일텐데. 이걸 고맙게 팔아주시네.<br>수량 늘려야지!!</div>
+            </div>
+            <div class="comment" data-search="좋다!">
+              <div class="comment-meta">
+                <span class="badge" style="background:#0064FF">토스</span>
+                <span class="author">기*****다</span>
+                <span class="date">2026.12.22</span> <span class="meta-stat">❤️ 5</span>
+              </div>
+              
+              <div class="comment-body">좋다!</div>
+            </div>
+            <div class="comment" data-search="12층에서 기다리고 있을께!">
+              <div class="comment-meta">
+                <span class="badge" style="background:#0064FF">토스</span>
+                <span class="author">콩*루</span>
+                <span class="date">2026.12.22</span> <span class="meta-stat">❤️ 5</span>
+              </div>
+              
+              <div class="comment-body">12층에서 기다리고 있을께!</div>
+            </div>
+            <div class="comment" data-search="키야   오늘 참치회시킨다   대견하다   낼으니 마20 까지 가보자">
+              <div class="comment-meta">
+                <span class="badge" style="background:#0064FF">토스</span>
+                <span class="author">주******음</span>
+                <span class="date">2026.12.22</span> <span class="meta-stat">❤️ 3</span>
+              </div>
+              
+              <div class="comment-body">키야   오늘 참치회시킨다   대견하다  <br>낼으니 마20 까지 가보자</div>
+            </div>
+            <div class="comment" data-search="상쳐라 탈출하게">
+              <div class="comment-meta">
+                <span class="badge" style="background:#0064FF">토스</span>
+                <span class="author">독******4</span>
+                <span class="date">2026.12.22</span> <span class="meta-stat">❤️ 3</span>
+              </div>
+              
+              <div class="comment-body">상쳐라 탈출하게</div>
+            </div>
+            <div class="comment" data-search="아직 더 모아야하는데">
+              <div class="comment-meta">
+                <span class="badge" style="background:#0064FF">토스</span>
+                <span class="author">행**정</span>
+                <span class="date">2026.12.22</span> <span class="meta-stat">❤️ 3</span>
+              </div>
+              
+              <div class="comment-body">아직 더 모아야하는데</div>
+            </div>
+            <div class="comment" data-search="와 양전ㄷ">
+              <div class="comment-meta">
+                <span class="badge" style="background:#0064FF">토스</span>
+                <span class="author">발****1</span>
+                <span class="date">2026.12.22</span> <span class="meta-stat">❤️ 3</span>
+              </div>
+              
+              <div class="comment-body">와 양전ㄷ</div>
+            </div>
+            <div class="comment" data-search="기대가 큽니다 CES~~~">
+              <div class="comment-meta">
+                <span class="badge" style="background:#0064FF">토스</span>
+                <span class="author">충*************9</span>
+                <span class="date">2026.12.22</span> <span class="meta-stat">❤️ 2</span>
+              </div>
+              
+              <div class="comment-body">기대가 큽니다 CES~~~</div>
+            </div>
+            <div class="comment" data-search="반도체가 없어서 너를 골랐다 ㅋㅋ">
+              <div class="comment-meta">
+                <span class="badge" style="background:#0064FF">토스</span>
+                <span class="author">장*고</span>
+                <span class="date">2026.12.22</span> <span class="meta-stat">❤️ 2</span>
+              </div>
+              
+              <div class="comment-body">반도체가 없어서 너를 골랐다 ㅋㅋ</div>
+            </div>
+            <div class="comment" data-search="12000원대부터 물려서 꾸준히 물탔더니 +3%됐어요ㅠ">
+              <div class="comment-meta">
+                <span class="badge" style="background:#0064FF">토스</span>
+                <span class="author">발****1</span>
+                <span class="date">2026.12.22</span> <span class="meta-stat">❤️ 2</span>
+              </div>
+              
+              <div class="comment-body">12000원대부터<br>물려서 꾸준히 물탔더니 +3%됐어요ㅠ</div>
+            </div>
+            <div class="comment" data-search="현대차가 왠일">
+              <div class="comment-meta">
+                <span class="badge" style="background:#0064FF">토스</span>
+                <span class="author">H***y</span>
+                <span class="date">2026.12.22</span> <span class="meta-stat">❤️ 2</span>
+              </div>
+              
+              <div class="comment-body">현대차가 왠일</div>
+            </div>
+            <div class="comment" data-search="탈출마려운 순간이다...">
+              <div class="comment-meta">
+                <span class="badge" style="background:#0064FF">토스</span>
+                <span class="author">양****비</span>
+                <span class="date">2026.12.22</span> <span class="meta-stat">❤️ 2</span>
+              </div>
+              
+              <div class="comment-body">탈출마려운 순간이다...</div>
+            </div>
+            <div class="comment" data-search="한동안 잊고있으려고 했는데 알림이 오네요. 다들 몇층에 거주하세요?  전 13층 ㅋㅋㅋ">
+              <div class="comment-meta">
+                <span class="badge" style="background:#0064FF">토스</span>
+                <span class="author">크***이</span>
+                <span class="date">2026.12.22</span> <span class="meta-stat">❤️ 2</span>
+              </div>
+              
+              <div class="comment-body">한동안 잊고있으려고 했는데 알림이 오네요.<br>다들 몇층에 거주하세요?<br><br>전 13층 ㅋㅋㅋ</div>
+            </div>
+            <div class="comment" data-search="오르네">
+              <div class="comment-meta">
+                <span class="badge" style="background:#0064FF">토스</span>
+                <span class="author">주******음</span>
+                <span class="date">2026.12.22</span> <span class="meta-stat">❤️ 2</span>
+              </div>
+              
+              <div class="comment-body">오르네</div>
+            </div>
+            <div class="comment" data-search="11407">
+              <div class="comment-meta">
+                <span class="badge" style="background:#0064FF">토스</span>
+                <span class="author">C**l</span>
+                <span class="date">2026.12.22</span> <span class="meta-stat">❤️ 2</span>
+              </div>
+              
+              <div class="comment-body">11407</div>
+            </div>
+            <div class="comment" data-search="제생각인데 현대가50와야 12000이상가는거 아닌가요? 나가야하나">
+              <div class="comment-meta">
+                <span class="badge" style="background:#0064FF">토스</span>
+                <span class="author">미**이</span>
+                <span class="date">2026.12.22</span> <span class="meta-stat">❤️ 1</span>
+              </div>
+              
+              <div class="comment-body">제생각인데 현대가50와야 12000이상가는거 아닌가요?<br>나가야하나</div>
+            </div>
+            <div class="comment" data-search="역운21 ㄹㅆㄱ">
+              <div class="comment-meta">
+                <span class="badge" style="background:#0064FF">토스</span>
+                <span class="author">완*******0</span>
+                <span class="date">2026.12.22</span> <span class="meta-stat">❤️ 1</span>
+              </div>
+              
+              <div class="comment-body">역운21 ㄹㅆㄱ</div>
+            </div>
+            <div class="comment" data-search="-41">
+              <div class="comment-meta">
+                <span class="badge" style="background:#0064FF">토스</span>
+                <span class="author">정****1</span>
+                <span class="date">2026.12.22</span> <span class="meta-stat">❤️ 1</span>
+              </div>
+              
+              <div class="comment-body">-41</div>
+            </div>
+            <div class="comment" data-search="-37">
+              <div class="comment-meta">
+                <span class="badge" style="background:#0064FF">토스</span>
+                <span class="author">고****신</span>
+                <span class="date">2026.12.22</span> <span class="meta-stat">❤️ 1</span>
+              </div>
+              
+              <div class="comment-body">-37</div>
+            </div>
+            <div class="comment" data-search="-47">
+              <div class="comment-meta">
+                <span class="badge" style="background:#0064FF">토스</span>
+                <span class="author">산**곰</span>
+                <span class="date">2026.12.22</span> <span class="meta-stat">❤️ 1</span>
+              </div>
+              
+              <div class="comment-body">-47</div>
+            </div>
+            <div class="comment" data-search="-37 ㄷㄷㄷ">
+              <div class="comment-meta">
+                <span class="badge" style="background:#0064FF">토스</span>
+                <span class="author">아**허</span>
+                <span class="date">2026.12.22</span> <span class="meta-stat">❤️ 1</span>
+              </div>
+              
+              <div class="comment-body">-37 ㄷㄷㄷ</div>
+            </div>
+            <div class="comment" data-search="-50퍼">
+              <div class="comment-meta">
+                <span class="badge" style="background:#0064FF">토스</span>
+                <span class="author">d*********d</span>
+                <span class="date">2026.12.22</span> <span class="meta-stat">❤️ 1</span>
+              </div>
+              
+              <div class="comment-body">-50퍼</div>
+            </div>
+            <div class="comment" data-search="-37%">
+              <div class="comment-meta">
+                <span class="badge" style="background:#0064FF">토스</span>
+                <span class="author">고****신</span>
+                <span class="date">2026.12.22</span> <span class="meta-stat">❤️ 1</span>
+              </div>
+              
+              <div class="comment-body">-37%</div>
+            </div>
+            <div class="comment" data-search="마30ㄷㄷ">
+              <div class="comment-meta">
+                <span class="badge" style="background:#0064FF">토스</span>
+                <span class="author">중******기</span>
+                <span class="date">2026.12.22</span> <span class="meta-stat">❤️ 1</span>
+              </div>
+              
+              <div class="comment-body">마30ㄷㄷ</div>
+            </div>
+            <div class="comment" data-search="어라..?">
+              <div class="comment-meta">
+                <span class="badge" style="background:#0064FF">토스</span>
+                <span class="author">쩌**억</span>
+                <span class="date">2026.12.22</span> <span class="meta-stat">❤️ 1</span>
+              </div>
+              
+              <div class="comment-body">어라..?</div>
+            </div>
+            <div class="comment" data-search="-0.1 이거꿈이냐">
+              <div class="comment-meta">
+                <span class="badge" style="background:#0064FF">토스</span>
+                <span class="author">발****1</span>
+                <span class="date">2026.12.22</span> <span class="meta-stat">❤️ 1</span>
+              </div>
+              
+              <div class="comment-body">-0.1<br>이거꿈이냐</div>
+            </div>
+            <div class="comment" data-search="-33">
+              <div class="comment-meta">
+                <span class="badge" style="background:#0064FF">토스</span>
+                <span class="author">주******음</span>
+                <span class="date">2026.12.22</span> <span class="meta-stat">❤️ 1</span>
+              </div>
+              
+              <div class="comment-body">-33</div>
+            </div>
+            <div class="comment" data-search="그니까 내가 이걸 첨에 구천원에 샀었다는거죠?">
+              <div class="comment-meta">
+                <span class="badge" style="background:#0064FF">토스</span>
+                <span class="author">화***다</span>
+                <span class="date">2026.12.22</span> <span class="meta-stat">❤️ 1</span>
+              </div>
+              
+              <div class="comment-body">그니까 내가 이걸 첨에 구천원에 샀었다는거죠?</div>
+            </div>
+            <div class="comment" data-search="wow~~">
+              <div class="comment-meta">
+                <span class="badge" style="background:#0064FF">토스</span>
+                <span class="author">쩌**억</span>
+                <span class="date">2026.12.22</span> <span class="meta-stat">❤️ 1</span>
+              </div>
+              
+              <div class="comment-body">wow~~</div>
+            </div>
+            <div class="comment" data-search="여보세요???">
+              <div class="comment-meta">
+                <span class="badge" style="background:#0064FF">토스</span>
+                <span class="author">불****거</span>
+                <span class="date">2026.12.22</span> <span class="meta-stat">❤️ 1</span>
+              </div>
+              
+              <div class="comment-body">여보세요???</div>
+            </div>
+            <div class="comment" data-search="기대한다 ㅋ 3만 찍어라">
+              <div class="comment-meta">
+                <span class="badge" style="background:#0064FF">토스</span>
+                <span class="author">장*고</span>
+                <span class="date">2026.12.22</span>
+              </div>
+              
+              <div class="comment-body">기대한다 ㅋ 3만 찍어라</div>
+            </div>
+            <div class="comment" data-search="그래 저점 조금씩 높이자">
+              <div class="comment-meta">
+                <span class="badge" style="background:#0064FF">토스</span>
+                <span class="author">대****이</span>
+                <span class="date">2026.12.22</span>
+              </div>
+              
+              <div class="comment-body">그래 저점 조금씩 높이자</div>
+            </div>
+            <div class="comment" data-search="우와~~~~~~~">
+              <div class="comment-meta">
+                <span class="badge" style="background:#0064FF">토스</span>
+                <span class="author">발****1</span>
+                <span class="date">2026.12.22</span>
+              </div>
+              
+              <div class="comment-body">우와~~~~~~~</div>
+            </div>
+            <div class="comment" data-search="평단72 -4% 12000원부터 물타서 오래버텼다....">
+              <div class="comment-meta">
+                <span class="badge" style="background:#0064FF">토스</span>
+                <span class="author">발****1</span>
+                <span class="date">2026.12.22</span>
+              </div>
+              
+              <div class="comment-body">평단72<br>-4%<br>12000원부터 물타서 오래버텼다....</div>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header" onclick="this.parentElement.classList.toggle('open')">
+            <span class="tag tag-neutral">중립</span>
+            <span class="etf-name">RISE 미국테크100데일리고정커버드콜</span>
+            <span class="count">11건</span>
+            <span class="arrow">▼</span>
+          </div>
+          <div class="card-summary">투자자들은 수익률에 만족하면서도 배당 및 가격 변동성에 대한 우려를 나타냄</div>
+          <div class="card-detail">
+            <div class="comment" data-search="커버드콜ETF중에는 이게 최고인가 봐요 나스닥 커버드콜 ETF 수익률비교: RISE vs TIGER vs KODEX https://blog.naver.com/gadashida/224524333135">
+              <div class="comment-meta">
+                <span class="badge" style="background:#03C75A">네이버</span>
+                <span class="author">S**********e</span>
+                <span class="date">2026.12.22</span> <span class="meta-stat">❤️ 9</span> <span class="meta-stat">👁 174</span>
+              </div>
+              <div class="comment-title">커버드콜ETF중에는 이게 최고인가 봐요</div>
+              <div class="comment-body">나스닥 커버드콜 ETF 수익률비교: RISE vs TIGER vs KODEX https://blog.naver.com/gadashida/224524333135</div>
+            </div>
+            <div class="comment" data-search="배당목적투자 특 막상 좀 오르니 오히려 좀 서운한 느낌이 있음">
+              <div class="comment-meta">
+                <span class="badge" style="background:#03C75A">네이버</span>
+                <span class="author">r*******e</span>
+                <span class="date">2026.12.22</span> <span class="meta-stat">❤️ 3</span> <span class="meta-stat">👁 136</span>
+              </div>
+              <div class="comment-title">배당목적투자 특</div>
+              <div class="comment-body">막상 좀 오르니 오히려 좀 서운한 느낌이 있음</div>
+            </div>
+            <div class="comment" data-search="Rise로 이사중…약 손절이지만 배당으로 퉁치셔 그러려니..">
+              <div class="comment-meta">
+                <span class="badge" style="background:#0064FF">토스</span>
+                <span class="author">매*******아</span>
+                <span class="date">2026.12.22</span> <span class="meta-stat">❤️ 7</span>
+              </div>
+              
+              <div class="comment-body">Rise로 이사중…약 손절이지만 배당으로 퉁치셔 그러려니..</div>
+            </div>
+            <div class="comment" data-search="미테크 분배금으로 지수 사기  개꿀 다음 달에 잘 부탁할게">
+              <div class="comment-meta">
+                <span class="badge" style="background:#0064FF">토스</span>
+                <span class="author">주**********요</span>
+                <span class="date">2026.12.22</span> <span class="meta-stat">❤️ 7</span>
+              </div>
+              
+              <div class="comment-body">미테크 분배금으로 지수 사기 <br>개꿀<br>다음 달에 잘 부탁할게</div>
+            </div>
+            <div class="comment" data-search="아 떨어졌을때 좀더 살껄 아깝네 어쨋든 평단 위로 왔다 ㅋㅋ">
+              <div class="comment-meta">
+                <span class="badge" style="background:#0064FF">토스</span>
+                <span class="author">따*******4</span>
+                <span class="date">2026.12.22</span> <span class="meta-stat">❤️ 7</span>
+              </div>
+              
+              <div class="comment-body">아 떨어졌을때 좀더 살껄 아깝네 어쨋든 평단 위로 왔다 ㅋㅋ</div>
+            </div>
+            <div class="comment" data-search="혹시 일반 계좌로 하시는분 이거 과세분배금 0으로 잡히던데 세금 15.4내시나요?">
+              <div class="comment-meta">
+                <span class="badge" style="background:#0064FF">토스</span>
+                <span class="author">저**********이</span>
+                <span class="date">2026.12.22</span> <span class="meta-stat">❤️ 4</span>
+              </div>
+              
+              <div class="comment-body">혹시 일반 계좌로 하시는분 이거 과세분배금 0으로 잡히던데 세금 15.4내시나요?</div>
+            </div>
+            <div class="comment" data-search="최고가가 11253원인데 제 평단은 왜 11990원 인거죠? ㅜㅠㅠㅠㅠ 하 진짜 진짜 상투잡이네요 제가 물을 어디서 타야할지 모르겠어요!!!!">
+              <div class="comment-meta">
+                <span class="badge" style="background:#0064FF">토스</span>
+                <span class="author">특***마</span>
+                <span class="date">2026.12.22</span> <span class="meta-stat">❤️ 4</span>
+              </div>
+              
+              <div class="comment-body">최고가가 11253원인데 제 평단은 왜 11990원 인거죠? ㅜㅠㅠㅠㅠ 하 진짜 진짜 상투잡이네요 제가 물을 어디서 타야할지 모르겠어요!!!!</div>
+            </div>
+            <div class="comment" data-search="언제까지 매수해야 배당금나오나요?">
+              <div class="comment-meta">
+                <span class="badge" style="background:#0064FF">토스</span>
+                <span class="author">빠*******7</span>
+                <span class="date">2026.12.22</span> <span class="meta-stat">❤️ 3</span>
+              </div>
+              
+              <div class="comment-body">언제까지 매수해야 배당금나오나요?</div>
+            </div>
+            <div class="comment" data-search="대학생인데 평단8600으로 소액이지만40만원이 모였네요 꾸준히 소액으로 모아가려고요!">
+              <div class="comment-meta">
+                <span class="badge" style="background:#0064FF">토스</span>
+                <span class="author">내*******야</span>
+                <span class="date">2026.12.22</span> <span class="meta-stat">❤️ 2</span>
+              </div>
+              
+              <div class="comment-body">대학생인데 평단8600으로 소액이지만40만원이 모였네요 꾸준히 소액으로 모아가려고요!</div>
+            </div>
+            <div class="comment" data-search="언제 뜨니요? 원래 예상 배당금에 뜨는데 ㅜㅜ 이거 뭐죠">
+              <div class="comment-meta">
+                <span class="badge" style="background:#0064FF">토스</span>
+                <span class="author">풍*******4</span>
+                <span class="date">2026.12.22</span> <span class="meta-stat">❤️ 1</span>
+              </div>
+              
+              <div class="comment-body">언제 뜨니요? 원래 예상 배당금에 뜨는데 ㅜㅜ 이거 뭐죠</div>
+            </div>
+            <div class="comment" data-search="욕심 좀 내자 양전 으로 마무리 안될까?">
+              <div class="comment-meta">
+                <span class="badge" style="background:#0064FF">토스</span>
+                <span class="author">내*******오</span>
+                <span class="date">2026.12.22</span> <span class="meta-stat">❤️ 1</span>
+              </div>
+              
+              <div class="comment-body">욕심 좀 내자 양전 으로 마무리 안될까?</div>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header" onclick="this.parentElement.classList.toggle('open')">
+            <span class="tag tag-negative">부정</span>
+            <span class="etf-name">RISE 미국AI밸류체인데일리고정커버드콜</span>
+            <span class="count">9건</span>
+            <span class="arrow">▼</span>
+          </div>
+          <div class="card-summary">혼란스러운 주가 변동과 앤트로픽 영향으로 투자자들의 불안감 증가</div>
+          <div class="card-detail">
+            <div class="comment" data-search="12/10 리밸런싱 정리 ※ 12월 21일 기준 ■ 신규 편입 앤트로픽(17.83%): 0주 &amp;rarr; 541주 (+541주) SK하이닉스(4.17%): 0주 &amp;rarr; 127주 (+127주) ■ 편출 아마존(0%): 80주 &amp;rarr; 0주 (-80주) 인텔(0%): 204주 &amp;rarr; 0주 (-204주) ■ 보유 수량 증가 마벨(14.98%): 293주 &amp;rarr; 354주 (+61주) 마이크론(4.84%): 21주 &amp;rarr; 23주 (+2주) 엔비디아(10.91%): 306주 &amp;rarr; 330주 (+24주) 오라클(4.08%): 141주 &amp;rarr; 142주 (+1주) ■ 보유 수량 감소 알파벳(3.71%): 188주 &amp;rarr; 55주 (-133주) 팔란티어(4.12%): 115주 &amp;rarr; 88주 (-27주) 마이크로소프트(3.24%): 40주 &amp;rarr; 31주 (-9주) 메타(4.07%): 30주 &amp;rarr; 24주 (-6주) 브로드컴(4.53%): 59주 &amp;rarr; 49주 (-10주) 아리스타(4.58%): 103주 &amp;rarr; 87주 (-16주) TSMC(3.68%): 48주 &amp;rarr; 43주 (-5주) AMD(4.35%): 39주 &amp;rarr; 36주 (-3주) RISE TOP3Plus(4.33%): 1,372주 &amp;rarr; 1,366주 (-6주) ■ 보유 수량 유지 버티브(3.88%): 85주 (변동 없음)">
+              <div class="comment-meta">
+                <span class="badge" style="background:#03C75A">네이버</span>
+                <span class="author">바*****자</span>
+                <span class="date">2026.12.22</span> <span class="meta-stat">❤️ 5</span> <span class="meta-stat">👁 232</span>
+              </div>
+              <div class="comment-title">12/10 리밸런싱 정리</div>
+              <div class="comment-body">※ 12월 21일 기준 ■ 신규 편입 앤트로픽(17.83%): 0주 &amp;rarr; 541주 (+541주) SK하이닉스(4.17%): 0주 &amp;rarr; 127주 (+127주) ■ 편출 아마존(0%): 80주 &amp;rarr; 0주 (-80주) 인텔(0%): 204주 &amp;rarr; 0주 (-204주) ■ 보유 수량 증가 마벨(14.98%): 293주 &amp;rarr; 354주 (+61주) 마이크론(4.84%): 21주 &amp;rarr; 23주 (+2주) 엔비디아(10.91%): 306주 &amp;rarr; 330주 (+24주) 오라클(4.08%): 141주 &amp;rarr; 142주 (+1주) ■ 보유 수량 감소 알파벳(3.71%): 188주 &amp;rarr; 55주 (-133주) 팔란티어(4.12%): 115주 &amp;rarr; 88주 (-27주) 마이크로소프트(3.24%): 40주 &amp;rarr; 31주 (-9주) 메타(4.07%): 30주 &amp;rarr; 24주 (-6주) 브로드컴(4.53%): 59주 &amp;rarr; 49주 (-10주) 아리스타(4.58%): 103주 &amp;rarr; 87주 (-16주) TSMC(3.68%): 48주 &amp;rarr; 43주 (-5주) AMD(4.35%): 39주 &amp;rarr; 36주 (-3주) RISE TOP3Plus(4.33%): 1,372주 &amp;rarr; 1,366주 (-6주) ■ 보유 수량 유지 버티브(3.88%): 85주 (변동 없음)</div>
+            </div>
+            <div class="comment" data-search="RISE 코리아밸류업위클리고정커버드콜은 삼전- 3.6% SK하이닉스-2.5% 삼성전자,SK하이닉스비중이 32%인데도 방어를 잘하는데 비교가 되네~운영하는 사람이 틀려서 그러나~~~ 두 종목 보유하고 있는데 너무 비교가 되네~ AI밸류체인은 14.69+13.36+12.92=40.97% 엔트로픽,엔비디아,마블테크놀로지 비중이 너무 큼 다시 조정할 필요가 있어 보임">
+              <div class="comment-meta">
+                <span class="badge" style="background:#03C75A">네이버</span>
+                <span class="author">황***7</span>
+                <span class="date">2026.12.22</span> <span class="meta-stat">👁 134</span>
+              </div>
+              <div class="comment-title">RISE 코리아밸류업위클리고정커버드콜은</div>
+              <div class="comment-body">삼전- 3.6% SK하이닉스-2.5% 삼성전자,SK하이닉스비중이 32%인데도 방어를 잘하는데 비교가 되네~운영하는 사람이 틀려서 그러나~~~ 두 종목 보유하고 있는데 너무 비교가 되네~ AI밸류체인은 14.69+13.36+12.92=40.97% 엔트로픽,엔비디아,마블테크놀로지 비중이 너무 큼 다시 조정할 필요가 있어 보임</div>
+            </div>
+            <div class="comment" data-search="6거래일 연속상승 후 오늘 2.25% 260원 빠졌다. 평단 15100원 내년 6월까지만 가자. 그나마 계속 물타기한게 지금 이 평단.ㅠ">
+              <div class="comment-meta">
+                <span class="badge" style="background:#03C75A">네이버</span>
+                <span class="author">인*****차</span>
+                <span class="date">2026.12.22</span> <span class="meta-stat">❤️ 4</span> <span class="meta-stat">👁 70</span>
+              </div>
+              <div class="comment-title">6거래일 연속상승 후</div>
+              <div class="comment-body">오늘 2.25% 260원 빠졌다. 평단 15100원 내년 6월까지만 가자. 그나마 계속 물타기한게 지금 이 평단.ㅠ</div>
+            </div>
+            <div class="comment" data-search="이래도 마이너스 15퍼 엄마 미안해 나 주식 망했어">
+              <div class="comment-meta">
+                <span class="badge" style="background:#0064FF">토스</span>
+                <span class="author">1*********다</span>
+                <span class="date">2026.12.22</span> <span class="meta-stat">❤️ 7</span>
+              </div>
+              
+              <div class="comment-body">이래도 마이너스 15퍼 엄마 미안해 나 주식 망했어</div>
+            </div>
+            <div class="comment" data-search="퇴직연금으로 계속 모으는 중...">
+              <div class="comment-meta">
+                <span class="badge" style="background:#0064FF">토스</span>
+                <span class="author">살**퉷</span>
+                <span class="date">2026.12.22</span> <span class="meta-stat">❤️ 7</span>
+              </div>
+              
+              <div class="comment-body">퇴직연금으로 계속 모으는 중...</div>
+            </div>
+            <div class="comment" data-search="오늘은 앤트로픽 죽는 날이구나 ㅠㅠ">
+              <div class="comment-meta">
+                <span class="badge" style="background:#0064FF">토스</span>
+                <span class="author">배******기</span>
+                <span class="date">2026.12.22</span> <span class="meta-stat">❤️ 2</span>
+              </div>
+              
+              <div class="comment-body">오늘은 앤트로픽 죽는 날이구나 ㅠㅠ</div>
+            </div>
+            <div class="comment" data-search="앤트로픽 나스닥 편입시 이정도 조정은 예상한거 아님? 솔직히 더 떨굴줄알았더니 꽤말올 마무리까지 ㅎㄷㄷ 오늘 추매 드간다잇!">
+              <div class="comment-meta">
+                <span class="badge" style="background:#0064FF">토스</span>
+                <span class="author">황*****5</span>
+                <span class="date">2026.12.22</span>
+              </div>
+              
+              <div class="comment-body">앤트로픽 나스닥 편입시 이정도 조정은 예상한거 아님? 솔직히 더 떨굴줄알았더니 꽤말올 마무리까지 ㅎㄷㄷ 오늘 추매 드간다잇!</div>
+            </div>
+            <div class="comment" data-search="이거 버티겠나 ㅋㅋㅋ">
+              <div class="comment-meta">
+                <span class="badge" style="background:#0064FF">토스</span>
+                <span class="author">자****미</span>
+                <span class="date">2026.12.22</span>
+              </div>
+              
+              <div class="comment-body">이거 버티겠나 ㅋㅋㅋ</div>
+            </div>
+            <div class="comment" data-search="앤트로픽 이정도로 오를줄이야 비중 높게 담을걸!!!!">
+              <div class="comment-meta">
+                <span class="badge" style="background:#0064FF">토스</span>
+                <span class="author">황*****5</span>
+                <span class="date">2026.12.22</span>
+              </div>
+              
+              <div class="comment-body">앤트로픽 이정도로 오를줄이야 비중 높게 담을걸!!!!</div>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header" onclick="this.parentElement.classList.toggle('open')">
+            <span class="tag tag-neutral">중립</span>
+            <span class="etf-name">RISE 200커버드콜액티브</span>
+            <span class="count">3건</span>
+            <span class="arrow">▼</span>
+          </div>
+          <div class="card-summary">커뮤니티에서 신규 진입과 관심 증가 언급</div>
+          <div class="card-detail">
+            <div class="comment" data-search="일반계좌 진입">
+              <div class="comment-meta">
+                <span class="badge" style="background:#0064FF">토스</span>
+                <span class="author">레**브</span>
+                <span class="date">2026.12.22</span> <span class="meta-stat">❤️ 1</span>
+              </div>
+              
+              <div class="comment-body">일반계좌 진입</div>
+            </div>
+            <div class="comment" data-search="또 코스피 커버드콜 상장...ㅋ">
+              <div class="comment-meta">
+                <span class="badge" style="background:#0064FF">토스</span>
+                <span class="author">레**브</span>
+                <span class="date">2026.12.22</span> <span class="meta-stat">❤️ 1</span>
+              </div>
+              
+              <div class="comment-body">또 코스피 커버드콜 상장...ㅋ</div>
+            </div>
+            <div class="comment" data-search="정찰병 투입!">
+              <div class="comment-meta">
+                <span class="badge" style="background:#0064FF">토스</span>
+                <span class="author">옵***너</span>
+                <span class="date">2026.12.22</span>
+              </div>
+              
+              <div class="comment-body">정찰병 투입!</div>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header" onclick="this.parentElement.classList.toggle('open')">
+            <span class="tag tag-neutral">중립</span>
+            <span class="etf-name">RISE 팔라듐선물(H)</span>
+            <span class="count">3건</span>
+            <span class="arrow">▼</span>
+          </div>
+          <div class="card-summary">팔라듐 선물 ETF에 대한 의견은 상승 기대와 함께 일부 우려도 공존</div>
+          <div class="card-detail">
+            <div class="comment" data-search="원자재 슈퍼싸이클 간다">
+              <div class="comment-meta">
+                <span class="badge" style="background:#0064FF">토스</span>
+                <span class="author">S************e</span>
+                <span class="date">2026.12.22</span> <span class="meta-stat">❤️ 5</span>
+              </div>
+              
+              <div class="comment-body">원자재 슈퍼싸이클 간다</div>
+            </div>
+            <div class="comment" data-search="원자재 팔라듐 요즘 잘나가네요 👌">
+              <div class="comment-meta">
+                <span class="badge" style="background:#0064FF">토스</span>
+                <span class="author">오***어</span>
+                <span class="date">2026.12.22</span> <span class="meta-stat">❤️ 1</span>
+              </div>
+              
+              <div class="comment-body">원자재 팔라듐 요즘 잘나가네요<br>👌</div>
+            </div>
+            <div class="comment" data-search="이거 떨어질때는 폭포수흘러내릴거같아서 무서워서 진입을 못하겠네...">
+              <div class="comment-meta">
+                <span class="badge" style="background:#0064FF">토스</span>
+                <span class="author">재**드</span>
+                <span class="date">2026.12.22</span>
+              </div>
+              
+              <div class="comment-body">이거 떨어질때는 폭포수흘러내릴거같아서<br>무서워서 진입을 못하겠네...</div>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header" onclick="this.parentElement.classList.toggle('open')">
+            <span class="tag tag-negative">부정</span>
+            <span class="etf-name">RISE 삼성전자SK하이닉스채권혼합50</span>
+            <span class="count">1건</span>
+            <span class="arrow">▼</span>
+          </div>
+          <div class="card-summary">투자자들 사이에서 어려움과 우려가 제기됨</div>
+          <div class="card-detail">
+            <div class="comment" data-search="하아..힘들겠어요.. 16층..">
+              <div class="comment-meta">
+                <span class="badge" style="background:#0064FF">토스</span>
+                <span class="author">곰*롱</span>
+                <span class="date">2026.12.22</span>
+              </div>
+              
+              <div class="comment-body">하아..힘들겠어요.. 16층..</div>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header" onclick="this.parentElement.classList.toggle('open')">
+            <span class="tag tag-negative">부정</span>
+            <span class="etf-name">RISE 머니마켓액티브</span>
+            <span class="count">1건</span>
+            <span class="arrow">▼</span>
+          </div>
+          <div class="card-summary">커뮤니티에서 Kodex 대비 상대적 성과에 대한 실망감 표현</div>
+          <div class="card-detail">
+            <div class="comment" data-search="왤케 kodex보다 못한 것 같지">
+              <div class="comment-meta">
+                <span class="badge" style="background:#0064FF">토스</span>
+                <span class="author">기*****기</span>
+                <span class="date">2026.12.22</span>
+              </div>
+              
+              <div class="comment-body">왤케 kodex보다 못한 것 같지</div>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header" onclick="this.parentElement.classList.toggle('open')">
+            <span class="tag tag-neutral">중립</span>
+            <span class="etf-name">RISE 200위클리커버드콜</span>
+            <span class="count">1건</span>
+            <span class="arrow">▼</span>
+          </div>
+          <div class="card-summary">투자자들은 수익 실현 시점에 대한 의문 제기</div>
+          <div class="card-detail">
+            <div class="comment" data-search="언제쯤 멘징 될까요">
+              <div class="comment-meta">
+                <span class="badge" style="background:#0064FF">토스</span>
+                <span class="author">포******9</span>
+                <span class="date">2026.12.22</span> <span class="meta-stat">❤️ 2</span>
+              </div>
+              
+              <div class="comment-body">언제쯤 멘징 될까요</div>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header" onclick="this.parentElement.classList.toggle('open')">
+            <span class="tag tag-negative">부정</span>
+            <span class="etf-name">RISE 코스닥커버드콜액티브</span>
+            <span class="count">1건</span>
+            <span class="arrow">▼</span>
+          </div>
+          <div class="card-summary">매도 후 후회하는 부정적 반응 다수</div>
+          <div class="card-detail">
+            <div class="comment" data-search="6800에서 산 거 괜히 팔았네">
+              <div class="comment-meta">
+                <span class="badge" style="background:#0064FF">토스</span>
+                <span class="author">주****구</span>
+                <span class="date">2026.12.22</span> <span class="meta-stat">❤️ 1</span>
+              </div>
+              
+              <div class="comment-body">6800에서 산 거 괜히 팔았네</div>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header" onclick="this.parentElement.classList.toggle('open')">
+            <span class="tag tag-neutral">중립</span>
+            <span class="etf-name">RISE 미국S&P500</span>
+            <span class="count">1건</span>
+            <span class="arrow">▼</span>
+          </div>
+          <div class="card-summary">저금 위주로 언급되어 투자 분위기는 중립적</div>
+          <div class="card-detail">
+            <div class="comment" data-search="저금뿐...">
+              <div class="comment-meta">
+                <span class="badge" style="background:#0064FF">토스</span>
+                <span class="author">돈***대</span>
+                <span class="date">2026.12.22</span>
+              </div>
+              
+              <div class="comment-body">저금뿐...</div>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header" onclick="this.parentElement.classList.toggle('open')">
+            <span class="tag tag-neutral">중립</span>
+            <span class="etf-name">RISE 네트워크인프라</span>
+            <span class="count">1건</span>
+            <span class="arrow">▼</span>
+          </div>
+          <div class="card-summary">커뮤니티에서 최근 관심 증가 추세 보임</div>
+          <div class="card-detail">
+            <div class="comment" data-search="그래 까먹고 있자">
+              <div class="comment-meta">
+                <span class="badge" style="background:#0064FF">토스</span>
+                <span class="author">윤**빠</span>
+                <span class="date">2026.12.22</span>
+              </div>
+              
+              <div class="comment-body">그래 까먹고 있자</div>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header" onclick="this.parentElement.classList.toggle('open')">
+            <span class="tag tag-neutral">중립</span>
+            <span class="etf-name">RISE 코리아전략산업액티브</span>
+            <span class="count">1건</span>
+            <span class="arrow">▼</span>
+          </div>
+          <div class="card-summary">투자자들은 삼성전자 배당금 지급에 대한 기대감과 함께 상승에 주목</div>
+          <div class="card-detail">
+            <div class="comment" data-search="삼전 분배금 언제 줄래. 이 rise">
+              <div class="comment-meta">
+                <span class="badge" style="background:#0064FF">토스</span>
+                <span class="author">돈***비</span>
+                <span class="date">2026.12.22</span>
+              </div>
+              
+              <div class="comment-body">삼전 분배금 언제 줄래.<br>이 rise</div>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header" onclick="this.parentElement.classList.toggle('open')">
+            <span class="tag tag-negative">부정</span>
+            <span class="etf-name">RISE 삼성전자단일종목레버리지</span>
+            <span class="count">1건</span>
+            <span class="arrow">▼</span>
+          </div>
+          <div class="card-summary">부정적 반응으로 투자자들의 우려 표시</div>
+          <div class="card-detail">
+            <div class="comment" data-search="남은돈 돌려받고 상폐 헐.................">
+              <div class="comment-meta">
+                <span class="badge" style="background:#03C75A">네이버</span>
+                <span class="author">짱*</span>
+                <span class="date">2026.12.22</span> <span class="meta-stat">👁 3</span>
+              </div>
+              <div class="comment-title">남은돈 돌려받고 상폐</div>
+              <div class="comment-body">헐.................</div>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header" onclick="this.parentElement.classList.toggle('open')">
+            <span class="tag tag-neutral">중립</span>
+            <span class="etf-name">RISE 미국반도체NYSE</span>
+            <span class="count">1건</span>
+            <span class="arrow">▼</span>
+          </div>
+          <div class="card-summary">거래량 적으나 장기 증가 기대</div>
+          <div class="card-detail">
+            <div class="comment" data-search="다만 거래량이 적어서 호가 매수로 해야함. 거래량은 뭐 시간지날수록 차차늘겠지">
+              <div class="comment-meta">
+                <span class="badge" style="background:#0064FF">토스</span>
+                <span class="author">쩌*이</span>
+                <span class="date">2026.12.22</span>
+              </div>
+              
+              <div class="comment-body">다만 거래량이 적어서 호가 매수로 해야함.<br>거래량은 뭐 시간지날수록 차차늘겠지</div>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header" onclick="this.parentElement.classList.toggle('open')">
+            <span class="tag tag-negative">부정</span>
+            <span class="etf-name">RISE 2차전지TOP10인버스(합성)</span>
+            <span class="count">1건</span>
+            <span class="arrow">▼</span>
+          </div>
+          <div class="card-summary">투자자들 사이에서 회의적 반응과 의문 제기가 주를 이룸</div>
+          <div class="card-detail">
+            <div class="comment" data-search="괴리율 진짜 너무하네 이러면 누가 이걸 사냐">
+              <div class="comment-meta">
+                <span class="badge" style="background:#03C75A">네이버</span>
+                <span class="author">꼼*******남</span>
+                <span class="date">2026.12.22</span> <span class="meta-stat">👁 2</span>
+              </div>
+              <div class="comment-title">괴리율 진짜 너무하네</div>
+              <div class="comment-body">이러면 누가 이걸 사냐</div>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header" onclick="this.parentElement.classList.toggle('open')">
+            <span class="tag tag-positive">긍정</span>
+            <span class="etf-name">RISE 미국우주위성통신</span>
+            <span class="count">1건</span>
+            <span class="arrow">▼</span>
+          </div>
+          <div class="card-summary">우주 발사 성공 소식으로 긍정적 기대감 상승</div>
+          <div class="card-detail">
+            <div class="comment" data-search="16차 1차성공, 2차는 23일 04시 46분 스타십 16차 발사 및 부스터 성공 이후 일정 12월 21일 오후(미국시간) 발사 성공 후 사상 최초로 슈퍼헤비 부스터 V3의 발사탑 로봇팔 포획(Catch)에 성공 (한국시간 12월 23일 수요일 새벽 4시 46분경) 2단 우주선(Ship 43) 스타베이스 발사탑 복귀 및 최종 포획(Double Catch)">
+              <div class="comment-meta">
+                <span class="badge" style="background:#03C75A">네이버</span>
+                <span class="author">호*수</span>
+                <span class="date">2026.12.22</span> <span class="meta-stat">👁 2</span>
+              </div>
+              <div class="comment-title">16차 1차성공, 2차는 23일 04시 46분</div>
+              <div class="comment-body">스타십 16차 발사 및 부스터 성공 이후 일정 12월 21일 오후(미국시간) 발사 성공 후 사상 최초로 슈퍼헤비 부스터 V3의 발사탑 로봇팔 포획(Catch)에 성공 (한국시간 12월 23일 수요일 새벽 4시 46분경) 2단 우주선(Ship 43) 스타베이스 발사탑 복귀 및 최종 포획(Double Catch)</div>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header" onclick="this.parentElement.classList.toggle('open')">
+            <span class="tag tag-neutral">중립</span>
+            <span class="etf-name">RISE 미국30년국채커버드콜(합성)</span>
+            <span class="count">1건</span>
+            <span class="arrow">▼</span>
+          </div>
+          <div class="card-summary">구체적인 댓글 내용 부족으로 중립적 반응 요약</div>
+          <div class="card-detail">
+            <div class="comment" data-search="2026년 12월 월배당 ETF 시가배당률 순위 국내 월배당 ETF 상위 10개를 12월 기준 시가배당률 순으로 정리했습니다. 시가배당률은 지난 분배금을 기준으로 계산하므로 앞으로 받을 분배금과 다를 수 있습니다. econsis.kr/best-korean-monthly-dividend-etf-top-10/">
+              <div class="comment-meta">
+                <span class="badge" style="background:#03C75A">네이버</span>
+                <span class="author">E*******1</span>
+                <span class="date">2026.12.22</span> <span class="meta-stat">👁 1</span>
+              </div>
+              <div class="comment-title">2026년 12월 월배당 ETF 시가배당률 순위</div>
+              <div class="comment-body">국내 월배당 ETF 상위 10개를 12월 기준 시가배당률 순으로 정리했습니다. 시가배당률은 지난 분배금을 기준으로 계산하므로 앞으로 받을 분배금과 다를 수 있습니다. econsis.kr/best-korean-monthly-dividend-etf-top-10/</div>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header" onclick="this.parentElement.classList.toggle('open')">
+            <span class="tag tag-neutral">중립</span>
+            <span class="etf-name">RISE 200고배당커버드콜ATM</span>
+            <span class="count">1건</span>
+            <span class="arrow">▼</span>
+          </div>
+          <div class="card-summary">정보 제공 위주, 투자 의견은 다양</div>
+          <div class="card-detail">
+            <div class="comment" data-search="12월 국내 월배당 ETF 배당률 순위 2026년 12월 기준으로 국내 월배당 ETF를 시가배당률 순서대로 정리했습니다. 과거 분배 실적으로 매긴 순위라서 이후 분배 수준까지 보장하지는 않습니다. econsis.kr/best-korean-monthly-dividend-etf-top-10/">
+              <div class="comment-meta">
+                <span class="badge" style="background:#03C75A">네이버</span>
+                <span class="author">E*******1</span>
+                <span class="date">2026.12.22</span> <span class="meta-stat">👁 1</span>
+              </div>
+              <div class="comment-title">12월 국내 월배당 ETF 배당률 순위</div>
+              <div class="comment-body">2026년 12월 기준으로 국내 월배당 ETF를 시가배당률 순서대로 정리했습니다. 과거 분배 실적으로 매긴 순위라서 이후 분배 수준까지 보장하지는 않습니다. econsis.kr/best-korean-monthly-dividend-etf-top-10/</div>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header" onclick="this.parentElement.classList.toggle('open')">
+            <span class="tag tag-neutral">중립</span>
+            <span class="etf-name">RISE 미국고정배당우선증권</span>
+            <span class="count">1건</span>
+            <span class="arrow">▼</span>
+          </div>
+          <div class="card-summary">투자 타이밍 문의, 명확한 긍정/부정 의견 없음</div>
+          <div class="card-detail">
+            <div class="comment" data-search="이거 지금 들어가도 좋은가요?">
+              <div class="comment-meta">
+                <span class="badge" style="background:#0064FF">토스</span>
+                <span class="author">듀****링</span>
+                <span class="date">2026.12.22</span> <span class="meta-stat">❤️ 1</span>
+              </div>
+              
+              <div class="comment-body">이거 지금 들어가도 좋은가요?</div>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header" onclick="this.parentElement.classList.toggle('open')">
+            <span class="tag tag-positive">긍정</span>
+            <span class="etf-name">RISE 미국고배당다우존스TOP10</span>
+            <span class="count">1건</span>
+            <span class="arrow">▼</span>
+          </div>
+          <div class="card-summary">투자자들은 역발상 전략에 긍정적 관심 보이며 도전 의지 표명</div>
+          <div class="card-detail">
+            <div class="comment" data-search="다우의 개 전략은  켄 피셔와 제레미 시겔은 할만 하다고 했고 리처드 번스타인은 이걸 왜? 라는 식으로 폄하했는데 역발상 전략으로 한번 도전해 봅니다..">
+              <div class="comment-meta">
+                <span class="badge" style="background:#0064FF">토스</span>
+                <span class="author">B****l</span>
+                <span class="date">2026.12.22</span> <span class="meta-stat">❤️ 2</span>
+              </div>
+              
+              <div class="comment-body">다우의 개 전략은 <br>켄 피셔와 제레미 시겔은 할만 하다고 했고<br>리처드 번스타인은 이걸 왜? 라는 식으로 폄하했는데<br>역발상 전략으로 한번 도전해 봅니다..</div>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header" onclick="this.parentElement.classList.toggle('open')">
+            <span class="tag tag-neutral">중립</span>
+            <span class="etf-name">RISE 미국은행TOP10</span>
+            <span class="count">1건</span>
+            <span class="arrow">▼</span>
+          </div>
+          <div class="card-summary">투자 의견 다양, 장기 투자 관심 증가</div>
+          <div class="card-detail">
+            <div class="comment" data-search="장투로 어때요?">
+              <div class="comment-meta">
+                <span class="badge" style="background:#0064FF">토스</span>
+                <span class="author">짱*********까</span>
+                <span class="date">2026.12.22</span> <span class="meta-stat">❤️ 4</span>
+              </div>
+              
+              <div class="comment-body">장투로 어때요?</div>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header" onclick="this.parentElement.classList.toggle('open')">
+            <span class="tag tag-neutral">중립</span>
+            <span class="etf-name">RISE 글로벌수소경제</span>
+            <span class="count">1건</span>
+            <span class="arrow">▼</span>
+          </div>
+          <div class="card-summary">거래량에 대한 의문 제기, 투자 관심도 중립적</div>
+          <div class="card-detail">
+            <div class="comment" data-search="얘는 총주식수가 얼마길래 거래량이 이모양이냐">
+              <div class="comment-meta">
+                <span class="badge" style="background:#0064FF">토스</span>
+                <span class="author">사*******3</span>
+                <span class="date">2026.12.22</span>
+              </div>
+              
+              <div class="comment-body">얘는 총주식수가 얼마길래 거래량이 이모양이냐</div>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header" onclick="this.parentElement.classList.toggle('open')">
+            <span class="tag tag-negative">부정</span>
+            <span class="etf-name">RISE 미국장기국채선물(H)</span>
+            <span class="count">1건</span>
+            <span class="arrow">▼</span>
+          </div>
+          <div class="card-summary">투자자들은 상품 구성의 불일치에 의문 제기</div>
+          <div class="card-detail">
+            <div class="comment" data-search="종목은 장기국채인데 왜 단기국채 상품이 들어가있죠 종목은 장기국채인데 왜 단기국채 상품이 들어가있죠">
+              <div class="comment-meta">
+                <span class="badge" style="background:#03C75A">네이버</span>
+                <span class="author">o********g</span>
+                <span class="date">2026.12.22</span> <span class="meta-stat">👁 1</span>
+              </div>
+              
+              <div class="comment-body">종목은 장기국채인데 왜 단기국채 상품이 들어가있죠</div>
+            </div>
+          </div>
+        </div>
+  </div>
+  <div class="no-results" id="no-results" style="display:none">검색 결과가 없습니다.</div>
+
+</div>
+<script>
+(function() {
+  const input = document.getElementById('search-input');
+  const cards = Array.from(document.querySelectorAll('.card'));
+  const totalLine = document.getElementById('total-line');
+  const noResults = document.getElementById('no-results');
+  const originalTotal = totalLine.textContent;
+
+  document.querySelectorAll('.comment-title, .comment-body, .etf-name').forEach(el => {
+    el.dataset.orig = el.innerHTML;
+  });
+
+  function escapeReg(s) { return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
+
+  function highlight(el, term) {
+    if (!el) return;
+    const orig = el.dataset.orig || '';
+    if (!term) { el.innerHTML = orig; return; }
+    const ph = '@@RISE_BR_SENTINEL@@';
+    const safe = orig.replace(/<br\s*\/?>/gi, ph);
+    const re = new RegExp(escapeReg(term), 'gi');
+    el.innerHTML = safe.replace(re, m => '<mark>' + m + '</mark>').replace(new RegExp(ph, 'g'), '<br>');
+  }
+
+  function runSearch() {
+    const term = input.value.trim();
+    if (!term) {
+      cards.forEach(card => {
+        card.style.display = '';
+        card.classList.remove('open');
+        highlight(card.querySelector('.etf-name'), '');
+        card.querySelectorAll('.comment').forEach(c => {
+          c.style.display = '';
+          highlight(c.querySelector('.comment-title'), '');
+          highlight(c.querySelector('.comment-body'), '');
+        });
+      });
+      totalLine.textContent = originalTotal;
+      noResults.style.display = 'none';
+      return;
+    }
+    const termLower = term.toLowerCase();
+    let matchedCards = 0, matchedComments = 0;
+    cards.forEach(card => {
+      const nameEl = card.querySelector('.etf-name');
+      const nameMatched = ((nameEl && nameEl.dataset.orig) || '').toLowerCase().includes(termLower);
+      let cardMatched = nameMatched, cnt = 0;
+      highlight(nameEl, nameMatched ? term : '');
+      card.querySelectorAll('.comment').forEach(c => {
+        const data = (c.dataset.search || '').toLowerCase();
+        const commentMatched = data.includes(termLower);
+        if (commentMatched || nameMatched) {
+          c.style.display = '';
+          cnt++;
+          if (commentMatched) cardMatched = true;
+          highlight(c.querySelector('.comment-title'), commentMatched ? term : '');
+          highlight(c.querySelector('.comment-body'), commentMatched ? term : '');
+        } else {
+          c.style.display = 'none';
+        }
+      });
+      if (cardMatched) {
+        card.style.display = '';
+        card.classList.add('open');
+        matchedCards++;
+        matchedComments += cnt;
+      } else {
+        card.style.display = 'none';
+        card.classList.remove('open');
+      }
+    });
+    totalLine.textContent = '🔍 "' + term + '" 검색결과: ' + matchedCards + '종목 ' + matchedComments + '건';
+    noResults.style.display = matchedCards === 0 ? 'block' : 'none';
+  }
+
+  let t;
+  input.addEventListener('input', () => {
+    clearTimeout(t);
+    t = setTimeout(runSearch, 120);
+  });
+  input.addEventListener('search', runSearch);
+})();
+</script>
+</body>
+</html>
