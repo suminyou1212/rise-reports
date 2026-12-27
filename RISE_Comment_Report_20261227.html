@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>네이버 X 토스 RISE ETF 일일 댓글 현황 (2026.12.27)</title>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:-apple-system,BlinkMacSystemFont,'Noto Sans KR','Pretendard',sans-serif; background:linear-gradient(135deg,#F4F7F9 0%,#E8EEF3 100%); color:#2C3E50; padding:30px 20px; line-height:1.5; }
+.container { max-width:1200px; margin:0 auto; }
+
+/* 상단 히어로 */
+.hero { background:#FFE082; color:#1A2E45; padding:18px 22px; border-radius:14px; margin-bottom:10px; box-shadow:0 4px 20px rgba(0,0,0,0.08); display:flex; justify-content:space-between; align-items:center; gap:16px; }
+.hero-left { display:flex; flex-direction:column; gap:10px; min-width:0; }
+.hero-title { font-size:22px; font-weight:900; letter-spacing:-0.6px; color:#1A2E45; line-height:1.2; }
+.hero-meta { display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+.hero-date { font-size:14px; font-weight:700; color:#1A2E45; opacity:0.85; }
+.hero-dept { font-size:12px; font-weight:800; color:#1A2E45; background:#FFBC00; padding:4px 12px; border-radius:20px; letter-spacing:-0.3px; }
+.hero-stats { display:flex; flex-direction:column; gap:8px; flex-shrink:0; }
+.hero-stat { font-size:13px; font-weight:800; padding:6px 14px; border-radius:20px; color:#fff; white-space:nowrap; text-align:center; min-width:96px; }
+.hero-stat.naver { background:#03C75A; }
+.hero-stat.toss { background:#0064FF; }
+.total-line { text-align:right; font-size:13px; font-weight:700; color:#1A2E45; margin-bottom:14px; padding-right:4px; }
+
+/* 카드 그리드 */
+.card-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(320px,1fr)); gap:14px; margin-bottom:20px; }
+.card { background:#fff; border-radius:10px; overflow:hidden; border-top:5px solid #F9A825; box-shadow:0 2px 8px rgba(0,0,0,0.06); }
+.card-header { display:flex; align-items:center; padding:14px 16px; cursor:pointer; gap:10px; }
+.card-header:hover { background:#FAFAFA; }
+.tag { font-size:11px; font-weight:700; padding:2px 8px; border-radius:4px; flex-shrink:0; white-space:nowrap; }
+.tag-positive { background:#E8F5E9; color:#2E7D32; }
+.tag-negative { background:#FFEBEE; color:#C62828; }
+.tag-neutral { background:#F5F5F5; color:#757575; }
+.etf-name { flex:1; font-weight:600; font-size:14px; }
+.count { font-size:12px; color:#666; white-space:nowrap; }
+.arrow { font-size:10px; color:#999; transition:transform .2s; }
+.card.open .arrow { transform:rotate(180deg); }
+.card-summary { padding:0 16px 12px; font-size:13px; color:#555; }
+.card-detail { display:none; padding:0 16px 16px; border-top:1px solid #EEE; }
+.card.open .card-detail { display:block; }
+
+/* 댓글 */
+.comment { padding:10px 0; border-bottom:1px solid #F0F0F0; }
+.comment:last-child { border-bottom:none; }
+.comment-meta { display:flex; align-items:center; gap:8px; margin-bottom:4px; flex-wrap:wrap; }
+.badge { color:#fff; font-size:11px; padding:2px 7px; border-radius:4px; font-weight:500; }
+.author { font-size:12px; color:#333; font-weight:600; }
+.date { font-size:11px; color:#999; }
+.meta-stat { font-size:11px; color:#888; }
+.comment-title { font-size:13px; font-weight:700; color:#1A2E45; margin-bottom:2px; word-break:break-word; }
+.comment-body { font-size:13px; color:#444; word-break:break-word; }
+.more-note { text-align:center; padding:10px; font-size:12px; color:#999; }
+
+/* 검색바 */
+.search-bar { margin-bottom:14px; position:relative; }
+.search-input { width:100%; padding:12px 44px 12px 16px; border:2px solid #E0E6EB; border-radius:10px; font-size:14px; font-family:inherit; background:#fff; outline:none; transition:border-color .15s; -webkit-appearance:none; }
+.search-input:focus { border-color:#F9A825; }
+.search-icon { position:absolute; right:16px; top:50%; transform:translateY(-50%); font-size:16px; color:#999; pointer-events:none; }
+mark { background:#FFF59D; color:inherit; padding:0 2px; border-radius:3px; font-weight:700; }
+.no-results { text-align:center; padding:40px 20px; color:#999; font-size:14px; background:#fff; border-radius:10px; }
+
+/* 반응형 */
+@media (max-width:600px) {
+  body { padding:12px 8px; }
+  .hero { padding:14px 16px; gap:10px; }
+  .hero-title { font-size:16px; }
+  .hero-date { font-size:12px; }
+  .hero-dept { font-size:10px; padding:3px 9px; }
+  .hero-stat { font-size:11px; padding:5px 10px; min-width:78px; }
+  .total-line { font-size:11px; }
+  .search-input { padding:10px 38px 10px 14px; font-size:13px; }
+  .card-grid { grid-template-columns:1fr; gap:10px; }
+  .card-header { padding:12px 14px; }
+  .etf-name { font-size:13px; }
+  .comment-body { font-size:12px; }
+}
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- 1) 히어로 -->
+  <div class="hero">
+    <div class="hero-left">
+      <div class="hero-title">RISE ETF 일일 댓글 현황</div>
+      <div class="hero-meta">
+        <span class="hero-date">2026.12.27 (일)</span>
+        <span class="hero-dept">디지털마케팅본부</span>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <span class="hero-stat naver">네이버 4건</span>
+      <span class="hero-stat toss">토스 11건</span>
+    </div>
+  </div>
+
+  <div class="total-line" id="total-line">총 8종목 15건</div>
+
+  <!-- 2) 검색바 -->
+  <div class="search-bar">
+    <input type="search" id="search-input" class="search-input" placeholder="종목명·댓글 제목·본문 검색 (예: 미국배당, 수익률, 괴리율…)" autocomplete="off">
+    <span class="search-icon">🔍</span>
+  </div>
+
+  <!-- 3) 댓글 있는 종목 카드 -->
+  <div class="card-grid" id="card-grid">
+    
+        <div class="card">
+          <div class="card-header" onclick="this.parentElement.classList.toggle('open')">
+            <span class="tag tag-neutral">중립</span>
+            <span class="etf-name">RISE 코리아밸류업위클리고정커버드콜</span>
+            <span class="count">8건</span>
+            <span class="arrow">▼</span>
+          </div>
+          <div class="card-summary">투자자들 사이에서 상승 가능성 기대와 커버드콜의 한계에 대한 우려 공존</div>
+          <div class="card-detail">
+            <div class="comment" data-search="커버드콜 수익률에 대한 질의 본 상품 수익률에 대해 제가 이해를 못하고 있는지 판단해 주시기 바랍니다. 기간은, 2025.12.30(종가 9646원) ~ 현재(종가 12360원) 월분배금은 재투자 없이 매월 인출 시 원금 계좌잔고는 약 28% 증가한 수익상태 아닌가요? 유튜브에서 분배금 포함 수익률이라고 해서 질의합니다.">
+              <div class="comment-meta">
+                <span class="badge" style="background:#03C75A">네이버</span>
+                <span class="author">현****림</span>
+                <span class="date">2026.12.27</span> <span class="meta-stat">👁 188</span>
+              </div>
+              <div class="comment-title">커버드콜 수익률에 대한 질의</div>
+              <div class="comment-body">본 상품 수익률에 대해 제가 이해를 못하고 있는지 판단해 주시기 바랍니다. 기간은, 2025.12.30(종가 9646원) ~ 현재(종가 12360원) 월분배금은 재투자 없이 매월 인출 시 원금 계좌잔고는 약 28% 증가한 수익상태 아닌가요? 유튜브에서 분배금 포함 수익률이라고 해서 질의합니다.</div>
+            </div>
+            <div class="comment" data-search="어르신들 여기말고 qqqi를 사세요 원금 손실 안 하고 싶으시면요..">
+              <div class="comment-meta">
+                <span class="badge" style="background:#03C75A">네이버</span>
+                <span class="author">s*****e</span>
+                <span class="date">2026.12.27</span> <span class="meta-stat">👁 103</span>
+              </div>
+              <div class="comment-title">어르신들 여기말고 qqqi를 사세요</div>
+              <div class="comment-body">원금 손실 안 하고 싶으시면요..</div>
+            </div>
+            <div class="comment" data-search="이제는 슬슬 커버드콜 종목에 대해 안 좋은 소리가 또 나올 거 같기도 합니다. 만약 지금이 상승 초입이라면 말입니다. 지금은 지수를 직접 투자하는 게 좋을 수도 있습니다. 커버드콜은 상승장 때 그 상승분을 다 따라가지 못하니까요. 커버드콜이 좋을 때는 완만한 하락장 때나 보합이 계속될 때, 완만한 상승장 때도 괜찮은데 급반등이 나올 때 그걸 못 따라가죠.  그렇지만 지수 투자는 자가배당을 해야 되는 어려움도 있고 급반등이 나올 때, 급하락이 나올 때 팔고 싶어 미칠 겁니다. 매달 나오는 분배금은 이 종목을 장기보유할 수 있는 힘을 줍니다. 내가 매일 주식창을 보느라 매달리는 삶을 살지 않아도 되는 것이죠. 우리가 가진 이 종목은 상승분의 70%까진 따라가게 설계되어 있기에 조금은 안심해도 되지 않을까 합니다. 70% 약간 아쉬운가요? 그거는 분배금으로 퉁치고 넘어갑시다.">
+              <div class="comment-meta">
+                <span class="badge" style="background:#0064FF">토스</span>
+                <span class="author">놀**오</span>
+                <span class="date">2026.12.27</span> <span class="meta-stat">❤️ 11</span>
+              </div>
+              
+              <div class="comment-body">이제는 슬슬 커버드콜 종목에 대해 안 좋은 소리가 또 나올 거 같기도 합니다.<br>만약 지금이 상승 초입이라면 말입니다.<br>지금은 지수를 직접 투자하는 게 좋을 수도 있습니다.<br>커버드콜은 상승장 때 그 상승분을 다 따라가지 못하니까요.<br>커버드콜이 좋을 때는 완만한 하락장 때나 보합이 계속될 때,<br>완만한 상승장 때도 괜찮은데<br>급반등이 나올 때 그걸 못 따라가죠.<br><br>그렇지만 지수 투자는 자가배당을 해야 되는 어려움도 있고<br>급반등이 나올 때, 급하락이 나올 때 팔고 싶어 미칠 겁니다.<br>매달 나오는 분배금은 이 종목을 장기보유할 수 있는 힘을 줍니다.<br>내가 매일 주식창을 보느라 매달리는 삶을 살지 않아도 되는 것이죠.<br>우리가 가진 이 종목은 상승분의 70%까진 따라가게 설계되어 있기에 조금은 안심해도 되지 않을까 합니다.<br>70% 약간 아쉬운가요? 그거는 분배금으로 퉁치고 넘어갑시다.</div>
+            </div>
+            <div class="comment" data-search="2026년 -350만원 본주 떨어지고 배당으로 +140  -200만원">
+              <div class="comment-meta">
+                <span class="badge" style="background:#0064FF">토스</span>
+                <span class="author">가***********아</span>
+                <span class="date">2026.12.27</span> <span class="meta-stat">❤️ 3</span>
+              </div>
+              
+              <div class="comment-body">2026년<br>-350만원 본주 떨어지고 배당으로 +140<br><br>-200만원</div>
+            </div>
+            <div class="comment" data-search="근데 형들 지금 저점구간이고 나중에 상승구간 나올때 다른 애들보다 덜 오르는데 지금 저점 구간에서는 커위커나 타배커가 더 매수하기 좋지 않나요??">
+              <div class="comment-meta">
+                <span class="badge" style="background:#0064FF">토스</span>
+                <span class="author">큐****이</span>
+                <span class="date">2026.12.27</span> <span class="meta-stat">❤️ 2</span>
+              </div>
+              
+              <div class="comment-body">근데 형들 지금 저점구간이고 나중에 상승구간 나올때 다른 애들보다 덜 오르는데 지금 저점 구간에서는 커위커나 타배커가 더 매수하기 좋지 않나요??</div>
+            </div>
+            <div class="comment" data-search="보합, 약하락만 1년동안 하게 생겼다">
+              <div class="comment-meta">
+                <span class="badge" style="background:#0064FF">토스</span>
+                <span class="author">배***이</span>
+                <span class="date">2026.12.27</span> <span class="meta-stat">❤️ 2</span>
+              </div>
+              
+              <div class="comment-body">보합, 약하락만 1년동안 하게 생겼다</div>
+            </div>
+            <div class="comment" data-search="이제 국장은 잠시 놔두기만 하고 미장 배당주식으로 모아갈려합니다 화이팅">
+              <div class="comment-meta">
+                <span class="badge" style="background:#0064FF">토스</span>
+                <span class="author">모**짱</span>
+                <span class="date">2026.12.27</span>
+              </div>
+              
+              <div class="comment-body">이제 국장은 잠시 놔두기만 하고<br>미장 배당주식으로 모아갈려합니다<br>화이팅</div>
+            </div>
+            <div class="comment" data-search="상승할 거 같은데.... U자형 나올 때 됐는데">
+              <div class="comment-meta">
+                <span class="badge" style="background:#0064FF">토스</span>
+                <span class="author">배***이</span>
+                <span class="date">2026.12.27</span>
+              </div>
+              
+              <div class="comment-body">상승할 거 같은데.... U자형 나올 때 됐는데</div>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header" onclick="this.parentElement.classList.toggle('open')">
+            <span class="tag tag-positive">긍정</span>
+            <span class="etf-name">RISE 미국AI밸류체인데일리고정커버드콜</span>
+            <span class="count">1건</span>
+            <span class="arrow">▼</span>
+          </div>
+          <div class="card-summary">투자자들은 분배금 지급일 단축에 긍정적 반응 보임</div>
+          <div class="card-detail">
+            <div class="comment" data-search="공지 요약 KB자산운용 12월 24일 공지로 지급기준일  2영업일 뒤에서 1영업일 뒤로 하루 단축이  올라왔어요 1월 이후 적용 기준으로 보면  이번 12월 말 분배금은 기존대로 2영업일  뒤이고요 1월 중순이나 1월 말 분배금부터 다음 영업일 지급으로 빨라집니다  예시 월말 배당 기준 1월 말 적용 시 1월 27일 수요일까지 매수 마감 1월 28일 목요일 분배락일 1월 29일 금요일 지급기준일 2월 1일 월요일 분배금 입금 기존엔  2월 2일 화요일 이렇습니다~">
+              <div class="comment-meta">
+                <span class="badge" style="background:#0064FF">토스</span>
+                <span class="author">아****다</span>
+                <span class="date">2026.12.27</span> <span class="meta-stat">❤️ 7</span>
+              </div>
+              
+              <div class="comment-body">공지 요약<br>KB자산운용 12월 24일 공지로 지급기준일 <br>2영업일 뒤에서 1영업일 뒤로 하루 단축이 <br>올라왔어요 1월 이후 적용 기준으로 보면 <br>이번 12월 말 분배금은 기존대로 2영업일 <br>뒤이고요 1월 중순이나 1월 말 분배금부터 다음 영업일 지급으로 빨라집니다<br><br>예시 월말 배당 기준 1월 말 적용 시<br>1월 27일 수요일까지 매수 마감<br>1월 28일 목요일 분배락일<br>1월 29일 금요일 지급기준일<br>2월 1일 월요일 분배금 입금 기존엔 <br>2월 2일 화요일<br>이렇습니다~</div>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header" onclick="this.parentElement.classList.toggle('open')">
+            <span class="tag tag-positive">긍정</span>
+            <span class="etf-name">RISE 미국테크100데일리고정커버드콜</span>
+            <span class="count">1건</span>
+            <span class="arrow">▼</span>
+          </div>
+          <div class="card-summary">투자자들은 분배금 지급일 단축에 긍정적 반응 보임</div>
+          <div class="card-detail">
+            <div class="comment" data-search="KB자산운용 12월 24일 공지로 지급기준일  2영업일 뒤에서 1영업일 뒤로 하루 단축이  올라왔어요 1월 이후 적용 기준으로 보면  이번 12월 말 분배금은 기존대로 2영업일  뒤이고 1월 중순이나 1월 말 분배금부터  다음 영업일 지급으로 빨라집니다  예시 월말 배당 기준 1월 말 적용 시 1월 27일 수요일까지 매수 마감 1월 28일 목요일 분배락일 1월 29일 금요일 지급기준일 2월 1일 월요일 분배금 입금  기존엔 2월 2일 화요일  공지 원문 확인하실 수 있게 링크도 남겨 둘게요https://kbam.co.kr/support/notice">
+              <div class="comment-meta">
+                <span class="badge" style="background:#0064FF">토스</span>
+                <span class="author">아****다</span>
+                <span class="date">2026.12.27</span> <span class="meta-stat">❤️ 4</span>
+              </div>
+              
+              <div class="comment-body">KB자산운용 12월 24일 공지로 지급기준일 <br>2영업일 뒤에서 1영업일 뒤로 하루 단축이 <br>올라왔어요 1월 이후 적용 기준으로 보면 <br>이번 12월 말 분배금은 기존대로 2영업일 <br>뒤이고 1월 중순이나 1월 말 분배금부터 <br>다음 영업일 지급으로 빨라집니다<br><br>예시 월말 배당 기준 1월 말 적용 시<br>1월 27일 수요일까지 매수 마감<br>1월 28일 목요일 분배락일<br>1월 29일 금요일 지급기준일<br>2월 1일 월요일 분배금 입금 <br>기존엔 2월 2일 화요일<br><br>공지 원문 확인하실 수 있게 링크도 남겨 둘게요https://kbam.co.kr/support/notice</div>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header" onclick="this.parentElement.classList.toggle('open')">
+            <span class="tag tag-negative">부정</span>
+            <span class="etf-name">RISE AI전력인프라</span>
+            <span class="count">1건</span>
+            <span class="arrow">▼</span>
+          </div>
+          <div class="card-summary">퇴직연금 손실 우려로 부정적 반응 우세</div>
+          <div class="card-detail">
+            <div class="comment" data-search="아~~~~~~~내 퇴직연금 ㅜ.ㅜ">
+              <div class="comment-meta">
+                <span class="badge" style="background:#0064FF">토스</span>
+                <span class="author">행**********7</span>
+                <span class="date">2026.12.27</span>
+              </div>
+              
+              <div class="comment-body">아~~~~~~~내 퇴직연금 ㅜ.ㅜ</div>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header" onclick="this.parentElement.classList.toggle('open')">
+            <span class="tag tag-neutral">중립</span>
+            <span class="etf-name">RISE 미국30년국채액티브</span>
+            <span class="count">1건</span>
+            <span class="arrow">▼</span>
+          </div>
+          <div class="card-summary">주요 커뮤니티 반응은 관련 ETF 배당 정보 공유 위주로 중립적 분위기</div>
+          <div class="card-detail">
+            <div class="comment" data-search="2026년 12월 월배당 ETF 시가배당률 순위 국내 월배당 ETF 상위 10개를 12월 기준 시가배당률 순으로 정리했습니다. 시가배당률은 지난 분배금을 기준으로 계산하므로 앞으로 받을 분배금과 다를 수 있습니다. econsis.kr/best-korean-monthly-dividend-etf-top-10/">
+              <div class="comment-meta">
+                <span class="badge" style="background:#03C75A">네이버</span>
+                <span class="author">E*******1</span>
+                <span class="date">2026.12.27</span> <span class="meta-stat">👁 1</span>
+              </div>
+              <div class="comment-title">2026년 12월 월배당 ETF 시가배당률 순위</div>
+              <div class="comment-body">국내 월배당 ETF 상위 10개를 12월 기준 시가배당률 순으로 정리했습니다. 시가배당률은 지난 분배금을 기준으로 계산하므로 앞으로 받을 분배금과 다를 수 있습니다. econsis.kr/best-korean-monthly-dividend-etf-top-10/</div>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header" onclick="this.parentElement.classList.toggle('open')">
+            <span class="tag tag-neutral">중립</span>
+            <span class="etf-name">RISE 코리아금융고배당</span>
+            <span class="count">1건</span>
+            <span class="arrow">▼</span>
+          </div>
+          <div class="card-summary">정보 제공 위주로, 구체적인 긍정/부정 반응은 확인되지 않음</div>
+          <div class="card-detail">
+            <div class="comment" data-search="12월 국내 월배당 ETF 배당률 순위 2026년 12월 기준으로 국내 월배당 ETF를 시가배당률 순서대로 정리했습니다. 과거 분배 실적으로 매긴 순위라서 이후 분배 수준까지 보장하지는 않습니다. econsis.kr/best-korean-monthly-dividend-etf-top-10/">
+              <div class="comment-meta">
+                <span class="badge" style="background:#03C75A">네이버</span>
+                <span class="author">E*******1</span>
+                <span class="date">2026.12.27</span> <span class="meta-stat">👁 1</span>
+              </div>
+              <div class="comment-title">12월 국내 월배당 ETF 배당률 순위</div>
+              <div class="comment-body">2026년 12월 기준으로 국내 월배당 ETF를 시가배당률 순서대로 정리했습니다. 과거 분배 실적으로 매긴 순위라서 이후 분배 수준까지 보장하지는 않습니다. econsis.kr/best-korean-monthly-dividend-etf-top-10/</div>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header" onclick="this.parentElement.classList.toggle('open')">
+            <span class="tag tag-neutral">중립</span>
+            <span class="etf-name">RISE 차이나테크TOP10위클리타겟커버드콜</span>
+            <span class="count">1건</span>
+            <span class="arrow">▼</span>
+          </div>
+          <div class="card-summary">환율 변동에 따른 가격 변화에 주목하는 반응 보임</div>
+          <div class="card-detail">
+            <div class="comment" data-search="이거 환율따라가네....">
+              <div class="comment-meta">
+                <span class="badge" style="background:#0064FF">토스</span>
+                <span class="author">쿠**퐁</span>
+                <span class="date">2026.12.27</span>
+              </div>
+              
+              <div class="comment-body">이거 환율따라가네....</div>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header" onclick="this.parentElement.classList.toggle('open')">
+            <span class="tag tag-negative">부정</span>
+            <span class="etf-name">RISE IT플러스</span>
+            <span class="count">1건</span>
+            <span class="arrow">▼</span>
+          </div>
+          <div class="card-summary">혼란스러운 반응, 일부 매도 분위기 감지</div>
+          <div class="card-detail">
+            <div class="comment" data-search="잘가 ㅠㅠ">
+              <div class="comment-meta">
+                <span class="badge" style="background:#0064FF">토스</span>
+                <span class="author">노***매</span>
+                <span class="date">2026.12.27</span>
+              </div>
+              
+              <div class="comment-body">잘가 ㅠㅠ</div>
+            </div>
+          </div>
+        </div>
+  </div>
+  <div class="no-results" id="no-results" style="display:none">검색 결과가 없습니다.</div>
+
+</div>
+<script>
+(function() {
+  const input = document.getElementById('search-input');
+  const cards = Array.from(document.querySelectorAll('.card'));
+  const totalLine = document.getElementById('total-line');
+  const noResults = document.getElementById('no-results');
+  const originalTotal = totalLine.textContent;
+
+  document.querySelectorAll('.comment-title, .comment-body, .etf-name').forEach(el => {
+    el.dataset.orig = el.innerHTML;
+  });
+
+  function escapeReg(s) { return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
+
+  function highlight(el, term) {
+    if (!el) return;
+    const orig = el.dataset.orig || '';
+    if (!term) { el.innerHTML = orig; return; }
+    const ph = '@@RISE_BR_SENTINEL@@';
+    const safe = orig.replace(/<br\s*\/?>/gi, ph);
+    const re = new RegExp(escapeReg(term), 'gi');
+    el.innerHTML = safe.replace(re, m => '<mark>' + m + '</mark>').replace(new RegExp(ph, 'g'), '<br>');
+  }
+
+  function runSearch() {
+    const term = input.value.trim();
+    if (!term) {
+      cards.forEach(card => {
+        card.style.display = '';
+        card.classList.remove('open');
+        highlight(card.querySelector('.etf-name'), '');
+        card.querySelectorAll('.comment').forEach(c => {
+          c.style.display = '';
+          highlight(c.querySelector('.comment-title'), '');
+          highlight(c.querySelector('.comment-body'), '');
+        });
+      });
+      totalLine.textContent = originalTotal;
+      noResults.style.display = 'none';
+      return;
+    }
+    const termLower = term.toLowerCase();
+    let matchedCards = 0, matchedComments = 0;
+    cards.forEach(card => {
+      const nameEl = card.querySelector('.etf-name');
+      const nameMatched = ((nameEl && nameEl.dataset.orig) || '').toLowerCase().includes(termLower);
+      let cardMatched = nameMatched, cnt = 0;
+      highlight(nameEl, nameMatched ? term : '');
+      card.querySelectorAll('.comment').forEach(c => {
+        const data = (c.dataset.search || '').toLowerCase();
+        const commentMatched = data.includes(termLower);
+        if (commentMatched || nameMatched) {
+          c.style.display = '';
+          cnt++;
+          if (commentMatched) cardMatched = true;
+          highlight(c.querySelector('.comment-title'), commentMatched ? term : '');
+          highlight(c.querySelector('.comment-body'), commentMatched ? term : '');
+        } else {
+          c.style.display = 'none';
+        }
+      });
+      if (cardMatched) {
+        card.style.display = '';
+        card.classList.add('open');
+        matchedCards++;
+        matchedComments += cnt;
+      } else {
+        card.style.display = 'none';
+        card.classList.remove('open');
+      }
+    });
+    totalLine.textContent = '🔍 "' + term + '" 검색결과: ' + matchedCards + '종목 ' + matchedComments + '건';
+    noResults.style.display = matchedCards === 0 ? 'block' : 'none';
+  }
+
+  let t;
+  input.addEventListener('input', () => {
+    clearTimeout(t);
+    t = setTimeout(runSearch, 120);
+  });
+  input.addEventListener('search', runSearch);
+})();
+</script>
+</body>
+</html>
