@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>네이버 X 토스 RISE ETF 일일 댓글 현황 (2027.01.01)</title>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:-apple-system,BlinkMacSystemFont,'Noto Sans KR','Pretendard',sans-serif; background:linear-gradient(135deg,#F4F7F9 0%,#E8EEF3 100%); color:#2C3E50; padding:30px 20px; line-height:1.5; }
+.container { max-width:1200px; margin:0 auto; }
+
+/* 상단 히어로 */
+.hero { background:#FFCCBC; color:#1A2E45; padding:18px 22px; border-radius:14px; margin-bottom:10px; box-shadow:0 4px 20px rgba(0,0,0,0.08); display:flex; justify-content:space-between; align-items:center; gap:16px; }
+.hero-left { display:flex; flex-direction:column; gap:10px; min-width:0; }
+.hero-title { font-size:22px; font-weight:900; letter-spacing:-0.6px; color:#1A2E45; line-height:1.2; }
+.hero-meta { display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+.hero-date { font-size:14px; font-weight:700; color:#1A2E45; opacity:0.85; }
+.hero-dept { font-size:12px; font-weight:800; color:#1A2E45; background:#FFBC00; padding:4px 12px; border-radius:20px; letter-spacing:-0.3px; }
+.hero-stats { display:flex; flex-direction:column; gap:8px; flex-shrink:0; }
+.hero-stat { font-size:13px; font-weight:800; padding:6px 14px; border-radius:20px; color:#fff; white-space:nowrap; text-align:center; min-width:96px; }
+.hero-stat.naver { background:#03C75A; }
+.hero-stat.toss { background:#0064FF; }
+.total-line { text-align:right; font-size:13px; font-weight:700; color:#1A2E45; margin-bottom:14px; padding-right:4px; }
+
+/* 카드 그리드 */
+.card-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(320px,1fr)); gap:14px; margin-bottom:20px; }
+.card { background:#fff; border-radius:10px; overflow:hidden; border-top:5px solid #F4511E; box-shadow:0 2px 8px rgba(0,0,0,0.06); }
+.card-header { display:flex; align-items:center; padding:14px 16px; cursor:pointer; gap:10px; }
+.card-header:hover { background:#FAFAFA; }
+.tag { font-size:11px; font-weight:700; padding:2px 8px; border-radius:4px; flex-shrink:0; white-space:nowrap; }
+.tag-positive { background:#E8F5E9; color:#2E7D32; }
+.tag-negative { background:#FFEBEE; color:#C62828; }
+.tag-neutral { background:#F5F5F5; color:#757575; }
+.etf-name { flex:1; font-weight:600; font-size:14px; }
+.count { font-size:12px; color:#666; white-space:nowrap; }
+.arrow { font-size:10px; color:#999; transition:transform .2s; }
+.card.open .arrow { transform:rotate(180deg); }
+.card-summary { padding:0 16px 12px; font-size:13px; color:#555; }
+.card-detail { display:none; padding:0 16px 16px; border-top:1px solid #EEE; }
+.card.open .card-detail { display:block; }
+
+/* 댓글 */
+.comment { padding:10px 0; border-bottom:1px solid #F0F0F0; }
+.comment:last-child { border-bottom:none; }
+.comment-meta { display:flex; align-items:center; gap:8px; margin-bottom:4px; flex-wrap:wrap; }
+.badge { color:#fff; font-size:11px; padding:2px 7px; border-radius:4px; font-weight:500; }
+.author { font-size:12px; color:#333; font-weight:600; }
+.date { font-size:11px; color:#999; }
+.meta-stat { font-size:11px; color:#888; }
+.comment-title { font-size:13px; font-weight:700; color:#1A2E45; margin-bottom:2px; word-break:break-word; }
+.comment-body { font-size:13px; color:#444; word-break:break-word; }
+.more-note { text-align:center; padding:10px; font-size:12px; color:#999; }
+
+/* 검색바 */
+.search-bar { margin-bottom:14px; position:relative; }
+.search-input { width:100%; padding:12px 44px 12px 16px; border:2px solid #E0E6EB; border-radius:10px; font-size:14px; font-family:inherit; background:#fff; outline:none; transition:border-color .15s; -webkit-appearance:none; }
+.search-input:focus { border-color:#F4511E; }
+.search-icon { position:absolute; right:16px; top:50%; transform:translateY(-50%); font-size:16px; color:#999; pointer-events:none; }
+mark { background:#FFF59D; color:inherit; padding:0 2px; border-radius:3px; font-weight:700; }
+.no-results { text-align:center; padding:40px 20px; color:#999; font-size:14px; background:#fff; border-radius:10px; }
+
+/* 반응형 */
+@media (max-width:600px) {
+  body { padding:12px 8px; }
+  .hero { padding:14px 16px; gap:10px; }
+  .hero-title { font-size:16px; }
+  .hero-date { font-size:12px; }
+  .hero-dept { font-size:10px; padding:3px 9px; }
+  .hero-stat { font-size:11px; padding:5px 10px; min-width:78px; }
+  .total-line { font-size:11px; }
+  .search-input { padding:10px 38px 10px 14px; font-size:13px; }
+  .card-grid { grid-template-columns:1fr; gap:10px; }
+  .card-header { padding:12px 14px; }
+  .etf-name { font-size:13px; }
+  .comment-body { font-size:12px; }
+}
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- 1) 히어로 -->
+  <div class="hero">
+    <div class="hero-left">
+      <div class="hero-title">RISE ETF 일일 댓글 현황</div>
+      <div class="hero-meta">
+        <span class="hero-date">2027.01.01 (금)</span>
+        <span class="hero-dept">디지털마케팅본부</span>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <span class="hero-stat naver">네이버 2건</span>
+      <span class="hero-stat toss">토스 19건</span>
+    </div>
+  </div>
+
+  <div class="total-line" id="total-line">총 11종목 21건</div>
+
+  <!-- 2) 검색바 -->
+  <div class="search-bar">
+    <input type="search" id="search-input" class="search-input" placeholder="종목명·댓글 제목·본문 검색 (예: 미국배당, 수익률, 괴리율…)" autocomplete="off">
+    <span class="search-icon">🔍</span>
+  </div>
+
+  <!-- 3) 댓글 있는 종목 카드 -->
+  <div class="card-grid" id="card-grid">
+    
+        <div class="card">
+          <div class="card-header" onclick="this.parentElement.classList.toggle('open')">
+            <span class="tag tag-neutral">중립</span>
+            <span class="etf-name">RISE 코리아밸류업위클리고정커버드콜</span>
+            <span class="count">7건</span>
+            <span class="arrow">▼</span>
+          </div>
+          <div class="card-summary">투자자들은 분배금 기대와 변동성 관리에 관심을 보이며 중립적 반응을 보임</div>
+          <div class="card-detail">
+            <div class="comment" data-search="할아버지   요 아직도 연말 연초에 이런 썩은 주식 가지고 마음 고생들 하나요 언능 패대기 치고 코스닥 으로 이사들 오시요 고집만 부리다가 닭쫓뎐 🐕 세키 됩니다 앞으로 할아버지 말씀 잘들으면 큰 복이 들어갈것이오 연초에 는 성장 기대감으로 코닥이 크게 가지요">
+              <div class="comment-meta">
+                <span class="badge" style="background:#03C75A">네이버</span>
+                <span class="author">씩******가</span>
+                <span class="date">2027.01.01</span> <span class="meta-stat">❤️ 1</span> <span class="meta-stat">👁 57</span>
+              </div>
+              <div class="comment-title">할아버지   요</div>
+              <div class="comment-body">아직도 연말 연초에 이런 썩은 주식 가지고 마음 고생들 하나요 언능 패대기 치고 코스닥 으로 이사들 오시요 고집만 부리다가 닭쫓뎐 🐕 세키 됩니다 앞으로 할아버지 말씀 잘들으면 큰 복이 들어갈것이오 연초에 는 성장 기대감으로 코닥이 크게 가지요</div>
+            </div>
+            <div class="comment" data-search="1. 커버드콜배당주의 분배금은 정해진것이 아니므로, 최고분배금과 최저분배금의 범위를 꼭 인지하자.   특히 폭락구간에서의 최저분배금을 내 분배금의 하한선으로 설정하고, 내 지출의 기준선과 일치하는지 확인하자.  2. 만일 내 지출보다 최저분배금이 낮다면, 하락기에 현금비중으로 수량을 늘려서, 내 지출과 유사한 수준으로 맞추자.  물론, 추가하락으로 최저분배금이 더 낮아질 수도 있으니,  최대한 대응을 하며 하락기를 지나가는 것이다.  3. 커버드콜배당주는 반드시 분산투자하자. 분배율이 낮지만 시장을 잘 따라가는 커버드콜과  상대적으로 추종력이 약하지만 분배율이 높은  커버드콜을 잘 분산해서, 상승기의 자산상승효과와 하락기의 현금흐름 방어 모두 만족할수 있도록 하자.  고정방식과 타겟방식만 잘 섞어도, 하락구간에 분배금 방어력과 상승구간에 추종 둘 다를 어느 정도 만족한다. 나의 경우 성장주도 일정비율 섞어서, 성장을 헷지하고 있다. 분산투자의 또다른 이유는 개개별 커버드콜의 fluctuation을 완충하는것이다. 운용상의 문제, 기초자산의 문제, 섹터의 문제로 특정 커버드콜의 주가,분배금이 폭락할수도 있다. 그래서, 적절하게 서로 보완적인 커버드콜들을 섞어야 한다.   4. 커버드콜 포트폴리오의 또다른 중요 고려사항은 추종력이다. 분배율이 높든 낮든 일정 수준이상의 추종력이 보장되어야 한다.  배당은퇴자에게 있어, 추종력이 낮으면 분배금 받은게 의미가 없어질수 있다.  분배금을 받고도 주가가 유지-상승하는 커버드콜이 필수조건이다. 단, 기초자산이 하락해서, 같이 하락하는 것은 별개이다. 하락추종도 추종력이다.  기초자산이 상승하는데 따라가지 못하거나, 기초자산이 하락하는데 이유없이 더 큰폭으로 하락하는게 문제이다.  커버드콜이 내 상황과 목적성에 맞는지에 대한 이해도가 높아야 한다. 운용하다보면 이 부분이 가장 헷갈린다.  추종 vs 주가움직임 vs 분배금 = 모두를 신경쓰다보면, 차칫 내 목적성을 잊고, 다른 판단을 하는 경우가 많으니, 이렇게 계속 반복숙달하는 것이 중요하다.  나 또한 계속 관찰,분석하고 판단하는 것을 반복중이다.  [추신] 은퇴자 포트폴리오 관점에서,  셀프 스터디,동기부여를 위한 일기이므로, 거슬리거나 번거로운분은 굳이 댓글 달지 말고, 차단하시기 바랍니다. 안보면 됩니다.  의견 다르면 의견을 내세요. 고수인척 빙의해서 매너 없이 비꼬지 말고... 투자 권유가 아닌 개인적인 인사이트입니다.  또한, 언급된 자료는 개인적으로 추출한 자료이므로 이에 대해 책임지지 않습니다. 아래 데이터 수치는 업데이트가 지속적으로 이루어지니 수치가 계속 변동될수 있습니다.">
+              <div class="comment-meta">
+                <span class="badge" style="background:#0064FF">토스</span>
+                <span class="author">S********a</span>
+                <span class="date">2027.01.01</span> <span class="meta-stat">❤️ 8</span>
+              </div>
+              
+              <div class="comment-body">1. 커버드콜배당주의 분배금은 정해진것이 아니므로, 최고분배금과 최저분배금의 범위를 꼭 인지하자.  <br>특히 폭락구간에서의 최저분배금을 내 분배금의 하한선으로 설정하고, 내 지출의 기준선과 일치하는지 확인하자.<br><br>2. 만일 내 지출보다 최저분배금이 낮다면, 하락기에 현금비중으로 수량을 늘려서, 내 지출과 유사한 수준으로 맞추자.  물론, 추가하락으로 최저분배금이 더 낮아질 수도 있으니,  최대한 대응을 하며 하락기를 지나가는 것이다.<br><br>3. 커버드콜배당주는 반드시 분산투자하자. 분배율이 낮지만 시장을 잘 따라가는 커버드콜과  상대적으로 추종력이 약하지만 분배율이 높은  커버드콜을 잘 분산해서, 상승기의 자산상승효과와 하락기의 현금흐름 방어 모두 만족할수 있도록 하자. <br>고정방식과 타겟방식만 잘 섞어도, 하락구간에 분배금 방어력과 상승구간에 추종 둘 다를 어느 정도 만족한다.<br>나의 경우 성장주도 일정비율 섞어서, 성장을 헷지하고 있다.<br>분산투자의 또다른 이유는 개개별 커버드콜의 fluctuation을 완충하는것이다.<br>운용상의 문제, 기초자산의 문제, 섹터의 문제로 특정 커버드콜의 주가,분배금이 폭락할수도 있다.<br>그래서, 적절하게 서로 보완적인 커버드콜들을 섞어야 한다. <br><br>4. 커버드콜 포트폴리오의 또다른 중요 고려사항은 추종력이다. 분배율이 높든 낮든 일정 수준이상의 추종력이 보장되어야 한다. <br>배당은퇴자에게 있어, 추종력이 낮으면 분배금 받은게 의미가 없어질수 있다. <br>분배금을 받고도 주가가 유지-상승하는 커버드콜이 필수조건이다. 단, 기초자산이 하락해서, 같이 하락하는 것은 별개이다. 하락추종도 추종력이다. <br>기초자산이 상승하는데 따라가지 못하거나, 기초자산이 하락하는데 이유없이 더 큰폭으로 하락하는게 문제이다.<br><br>커버드콜이 내 상황과 목적성에 맞는지에 대한 이해도가 높아야 한다.<br>운용하다보면 이 부분이 가장 헷갈린다. <br>추종 vs 주가움직임 vs 분배금 = 모두를 신경쓰다보면, 차칫 내 목적성을 잊고, 다른 판단을 하는 경우가 많으니, 이렇게 계속 반복숙달하는 것이 중요하다. <br>나 또한 계속 관찰,분석하고 판단하는 것을 반복중이다.<br><br>[추신]<br>은퇴자 포트폴리오 관점에서,  셀프 스터디,동기부여를 위한 일기이므로, 거슬리거나 번거로운분은 굳이 댓글 달지 말고, 차단하시기 바랍니다. 안보면 됩니다. <br>의견 다르면 의견을 내세요. 고수인척 빙의해서 매너 없이 비꼬지 말고...<br>투자 권유가 아닌 개인적인 인사이트입니다. <br>또한, 언급된 자료는 개인적으로 추출한 자료이므로 이에 대해 책임지지 않습니다.<br>아래 데이터 수치는 업데이트가 지속적으로 이루어지니 수치가 계속 변동될수 있습니다.</div>
+            </div>
+            <div class="comment" data-search="라코벨 5400주 조금씩 주식종목 정리하면서 라코벨로 비중을 높이긴 했는데 진입시기가 10월이라 마이너스 12프로네요.  다른 국내 커버드콜보다 삼성 하이닉스 비중이 낮고 금융주 비중이 20프로이라서 좀더 변동성이 적지 않을까라는 생각이 들어서 라코벨을 모으고 있습니다 분배금이 높아서  리스크가 있다는 말도 있는데 라이즈etf의 특성이 타겟커버드콜이 아니다보니 분배금도 높은거 같긴해요   내년 하반기에나 명퇴할가 생각중인데. 생활비는 라코벨로 활용할려고 합니다">
+              <div class="comment-meta">
+                <span class="badge" style="background:#0064FF">토스</span>
+                <span class="author">스*강</span>
+                <span class="date">2027.01.01</span> <span class="meta-stat">❤️ 6</span>
+              </div>
+              
+              <div class="comment-body">라코벨 5400주<br>조금씩 주식종목 정리하면서<br>라코벨로 비중을 높이긴 했는데 진입시기가<br>10월이라 마이너스 12프로네요. <br>다른 국내 커버드콜보다 삼성 하이닉스 비중이 낮고 금융주 비중이 20프로이라서 좀더 변동성이 적지 않을까라는 생각이 들어서 라코벨을 모으고 있습니다<br>분배금이 높아서  리스크가 있다는 말도 있는데 라이즈etf의 특성이 타겟커버드콜이 아니다보니 분배금도 높은거 같긴해요   내년 하반기에나 명퇴할가 생각중인데. 생활비는 라코벨로 활용할려고 합니다</div>
+            </div>
+            <div class="comment" data-search="평단 관리를 생각보다 다들 잘 하는 듯 피라미드 바닥모양 마냥 12000원대  평당 가지신 분들이 생각보다 많네">
+              <div class="comment-meta">
+                <span class="badge" style="background:#0064FF">토스</span>
+                <span class="author">카*형</span>
+                <span class="date">2027.01.01</span> <span class="meta-stat">❤️ 2</span>
+              </div>
+              
+              <div class="comment-body">평단 관리를 생각보다 다들 잘 하는 듯<br>피라미드 바닥모양 마냥 12000원대 <br>평당 가지신 분들이 생각보다 많네</div>
+            </div>
+            <div class="comment" data-search="토스에  라코벨이  1월 예상 배당금액이 190원으로 ㅠ  예상이라히지만  너무심한거 아닌가  진짜 190원일까요  ㅠ">
+              <div class="comment-meta">
+                <span class="badge" style="background:#0064FF">토스</span>
+                <span class="author">가*링</span>
+                <span class="date">2027.01.01</span>
+              </div>
+              
+              <div class="comment-body">토스에  라코벨이  1월 예상 배당금액이 190원으로 ㅠ  예상이라히지만  너무심한거 아닌가  진짜 190원일까요  ㅠ</div>
+            </div>
+            <div class="comment" data-search="오늘까지 우선 세액공제 받을려고 풀로 다 600 채웠는데 애랑 티커벨이랑 반반해서 한달에 배당 2번 받는 식으로 투자 하는거 어때요?  요즘 둘다 주가 위치도 상당히 매력적인거 같고 배당수익률도 짭잘하고 아주 +공제/비과세 혜택까지">
+              <div class="comment-meta">
+                <span class="badge" style="background:#0064FF">토스</span>
+                <span class="author">잡*******자</span>
+                <span class="date">2027.01.01</span>
+              </div>
+              
+              <div class="comment-body">오늘까지 우선 세액공제 받을려고 풀로 다 600 채웠는데<br>애랑 티커벨이랑 반반해서 한달에 배당 2번 받는 식으로 투자 하는거 어때요?<br><br>요즘 둘다 주가 위치도 상당히 매력적인거 같고 배당수익률도 짭잘하고 아주 +공제/비과세 혜택까지</div>
+            </div>
+            <div class="comment" data-search="4000만원 손절하고 나머지  커버드콜로 갈아탄다. 월150만원 정도의 분배금 받는다 분배금으로 재투자한다 분배금이 평균350원정도만 나와도  2~3년안에 손실금 회복할것같은데 어떤가요.. ㅠ 가지고있는포트는  삼전 하닉 방산 전력etf  현대차etf인데 대부분 고점이라 원금도 힘들어보여요">
+              <div class="comment-meta">
+                <span class="badge" style="background:#0064FF">토스</span>
+                <span class="author">포*******5</span>
+                <span class="date">2027.01.01</span>
+              </div>
+              
+              <div class="comment-body">4000만원 손절하고 나머지 <br>커버드콜로 갈아탄다.<br>월150만원 정도의 분배금 받는다<br>분배금으로 재투자한다<br>분배금이 평균350원정도만 나와도 <br>2~3년안에 손실금 회복할것같은데<br>어떤가요.. ㅠ<br>가지고있는포트는 <br>삼전 하닉 방산 전력etf  현대차etf인데<br>대부분 고점이라 원금도 힘들어보여요</div>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header" onclick="this.parentElement.classList.toggle('open')">
+            <span class="tag tag-negative">부정</span>
+            <span class="etf-name">RISE 코리아전략산업액티브</span>
+            <span class="count">4건</span>
+            <span class="arrow">▼</span>
+          </div>
+          <div class="card-summary">투자자들은 ETF 'RISE 코리아전략산업액티브'의 부진한 성과와 높은 손실률에 실망하고 있다</div>
+          <div class="card-detail">
+            <div class="comment" data-search="📊 설명서 vs 실제 운용  • 부합도: 부분 일치(설명서의 전략산업 5개 축은 구현했으나 성과는 부진).  • 상장·성과: 1/20 신규 상장 후 12/30 -4.16%(KODEX 200 +31.29%, 상대 격차 -35.45%p)입니다.  • 낙폭 기록: 고점(6/5 21,735원)에서 12/18 8,470원까지 -61.03%(국내 14종 최심)입니다.  • 핵심 운용/DNA: 전략산업 5개 축(피지컬 AI, 바이오, 에너지, 방산, 반도체·장비)을 구현했습니다.  • 포트폴리오: 코스피·코스닥 중소형주 중심에 코스닥 종목 41종목까지 담았습니다.  • 비용 안내: 보수·매매 비용 증가는 ETF 가격에 이미 반영돼 실제 성과만 보시면 됩니다.  • 변곡점 1: 상장 직후 현금 0.01%로 주식에 전액 투자한 채 고점을 향해 달렸습니다.  • 변곡점 2: 6월 고점 이후 현금 여유 없이 추락 구간을 통과해 저점 8,470원을 기록했습니다.  🔍 경쟁 ETF 1:1 비교  • TIGER 코리아테크액티브 대비: 수익률 +46.19%(2위), 낙폭 -55.07%로 훨씬 우위였습니다.  • 방어 차이: TIGER는 현금 최대 16.86% 스위칭과 대형 메모리 축으로 -50%p 격차를 만들었습니다.  • ACE 라이프자산주주가치액티브 대비: 수익률 +80.12%(1위), 낙폭 -28.21%입니다.  🎯 약점 2가지 &amp; 누구에게 맞나  • 약점 1 (현금 방어 부재): 연중 현금 0.01%~1.00% 상시 롱 구조로 하락을 고스란히 받았습니다.  • 약점 2 (중소형 쏠림·비용): 중소형주 41종목 편중과 연 0.50% 보수 대비 매매비용이 실부담 0.9993%입니다.  • 적합한 투자자: -61% 낙폭을 감내하고 피지컬 AI·바이오 중소형주 반등에 베팅할 고위험 투자자.  • 부적합한 투자자: 대형주 코어 안정성이나 현금 방어를 기대하는 투자자.  🏁 한줄 결론  설명서대로 전략산업 5개 축은 구현했지만 현금 방어 없는 중소형주 쏠림이 -61.03% 낙폭으로 돌아왔습니다.  2027년 중소형주 장세 전환이 반전 조건입니다.">
+              <div class="comment-meta">
+                <span class="badge" style="background:#0064FF">토스</span>
+                <span class="author">용**7</span>
+                <span class="date">2027.01.01</span>
+              </div>
+              
+              <div class="comment-body">📊 설명서 vs 실제 운용<br><br>• 부합도: 부분 일치(설명서의 전략산업 5개 축은 구현했으나 성과는 부진).<br><br>• 상장·성과: 1/20 신규 상장 후 12/30 -4.16%(KODEX 200 +31.29%, 상대 격차 -35.45%p)입니다.<br><br>• 낙폭 기록: 고점(6/5 21,735원)에서 12/18 8,470원까지 -61.03%(국내 14종 최심)입니다.<br><br>• 핵심 운용/DNA: 전략산업 5개 축(피지컬 AI, 바이오, 에너지, 방산, 반도체·장비)을 구현했습니다.<br><br>• 포트폴리오: 코스피·코스닥 중소형주 중심에 코스닥 종목 41종목까지 담았습니다.<br><br>• 비용 안내: 보수·매매 비용 증가는 ETF 가격에 이미 반영돼 실제 성과만 보시면 됩니다.<br><br>• 변곡점 1: 상장 직후 현금 0.01%로 주식에 전액 투자한 채 고점을 향해 달렸습니다.<br><br>• 변곡점 2: 6월 고점 이후 현금 여유 없이 추락 구간을 통과해 저점 8,470원을 기록했습니다.<br><br>🔍 경쟁 ETF 1:1 비교<br><br>• TIGER 코리아테크액티브 대비: 수익률 +46.19%(2위), 낙폭 -55.07%로 훨씬 우위였습니다.<br><br>• 방어 차이: TIGER는 현금 최대 16.86% 스위칭과 대형 메모리 축으로 -50%p 격차를 만들었습니다.<br><br>• ACE 라이프자산주주가치액티브 대비: 수익률 +80.12%(1위), 낙폭 -28.21%입니다.<br><br>🎯 약점 2가지 &amp; 누구에게 맞나<br><br>• 약점 1 (현금 방어 부재): 연중 현금 0.01%~1.00% 상시 롱 구조로 하락을 고스란히 받았습니다.<br><br>• 약점 2 (중소형 쏠림·비용): 중소형주 41종목 편중과 연 0.50% 보수 대비 매매비용이 실부담 0.9993%입니다.<br><br>• 적합한 투자자: -61% 낙폭을 감내하고 피지컬 AI·바이오 중소형주 반등에 베팅할 고위험 투자자.<br><br>• 부적합한 투자자: 대형주 코어 안정성이나 현금 방어를 기대하는 투자자.<br><br>🏁 한줄 결론<br><br>설명서대로 전략산업 5개 축은 구현했지만 현금 방어 없는 중소형주 쏠림이 -61.03% 낙폭으로 돌아왔습니다.<br><br>2027년 중소형주 장세 전환이 반전 조건입니다.</div>
+            </div>
+            <div class="comment" data-search="10월 초에 탈출했어야 했다...">
+              <div class="comment-meta">
+                <span class="badge" style="background:#0064FF">토스</span>
+                <span class="author">뜰*****까</span>
+                <span class="date">2027.01.01</span>
+              </div>
+              
+              <div class="comment-body">10월 초에 탈출했어야 했다...</div>
+            </div>
+            <div class="comment" data-search="삼전닉스 다 마이너스지만 연초보다 다 30-60%는 올랐다 이것만 유일하게 연초대비 -13%다 그냥 똥주식이 맞다 그나마 잘한건 똥냄새가 나서 비중을 확 줄였다 전체비중에 2%수준이다 내년에도 운용을 개판으로할지 지켜본다">
+              <div class="comment-meta">
+                <span class="badge" style="background:#0064FF">토스</span>
+                <span class="author">윤**빠</span>
+                <span class="date">2027.01.01</span>
+              </div>
+              
+              <div class="comment-body">삼전닉스 다 마이너스지만 연초보다 다 30-60%는 올랐다<br>이것만 유일하게 연초대비 -13%다 그냥 똥주식이 맞다<br>그나마 잘한건 똥냄새가 나서 비중을 확 줄였다<br>전체비중에 2%수준이다<br>내년에도 운용을 개판으로할지 지켜본다</div>
+            </div>
+            <div class="comment" data-search="고점대비도 아니고 그냥 1년전보다 13%폭락한 유일한 상품 그냥 똥주식">
+              <div class="comment-meta">
+                <span class="badge" style="background:#0064FF">토스</span>
+                <span class="author">윤**빠</span>
+                <span class="date">2027.01.01</span>
+              </div>
+              
+              <div class="comment-body">고점대비도 아니고 그냥 1년전보다 13%폭락한 유일한 상품 그냥 똥주식</div>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header" onclick="this.parentElement.classList.toggle('open')">
+            <span class="tag tag-neutral">중립</span>
+            <span class="etf-name">RISE 현대차고정피지컬AI</span>
+            <span class="count">2건</span>
+            <span class="arrow">▼</span>
+          </div>
+          <div class="card-summary">커뮤니티에서 변화 없음에 대한 중립적 반응 보임</div>
+          <div class="card-detail">
+            <div class="comment" data-search="나중에올게">
+              <div class="comment-meta">
+                <span class="badge" style="background:#0064FF">토스</span>
+                <span class="author">저******다</span>
+                <span class="date">2027.01.01</span>
+              </div>
+              
+              <div class="comment-body">나중에올게</div>
+            </div>
+            <div class="comment" data-search="변화가 없네">
+              <div class="comment-meta">
+                <span class="badge" style="background:#0064FF">토스</span>
+                <span class="author">독******4</span>
+                <span class="date">2027.01.01</span>
+              </div>
+              
+              <div class="comment-body">변화가 없네</div>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header" onclick="this.parentElement.classList.toggle('open')">
+            <span class="tag tag-neutral">중립</span>
+            <span class="etf-name">RISE 코스닥커버드콜액티브</span>
+            <span class="count">1건</span>
+            <span class="arrow">▼</span>
+          </div>
+          <div class="card-summary">투자자들 사이에서 코스닥 전망에 따른 이 ETF로의 전환 고려 의견이 혼재됨</div>
+          <div class="card-detail">
+            <div class="comment" data-search="kodex200타겟위클리커버드콜 -10.9퍼 중인데.. 코스닥 바라보고 전액 이 종목으로 갈아탈까하는데..어떤가요 고수님들?">
+              <div class="comment-meta">
+                <span class="badge" style="background:#0064FF">토스</span>
+                <span class="author">매******3</span>
+                <span class="date">2027.01.01</span> <span class="meta-stat">❤️ 1</span>
+              </div>
+              
+              <div class="comment-body">kodex200타겟위클리커버드콜 -10.9퍼 중인데..<br>코스닥 바라보고 전액 이 종목으로 갈아탈까하는데..어떤가요 고수님들?</div>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header" onclick="this.parentElement.classList.toggle('open')">
+            <span class="tag tag-positive">긍정</span>
+            <span class="etf-name">RISE 200위클리커버드콜</span>
+            <span class="count">1건</span>
+            <span class="arrow">▼</span>
+          </div>
+          <div class="card-summary">새해 복과 주식 대박 기대, 긍정적 분위기</div>
+          <div class="card-detail">
+            <div class="comment" data-search="새로운 2027년이 되었습니다. 새해 복 많이 받으시고 주식대박 나서 부자되시길 바랍니다 ^^">
+              <div class="comment-meta">
+                <span class="badge" style="background:#0064FF">토스</span>
+                <span class="author">승****끼</span>
+                <span class="date">2027.01.01</span>
+              </div>
+              
+              <div class="comment-body">새로운 2027년이 되었습니다.<br>새해 복 많이 받으시고 주식대박 나서<br>부자되시길 바랍니다 ^^</div>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header" onclick="this.parentElement.classList.toggle('open')">
+            <span class="tag tag-positive">긍정</span>
+            <span class="etf-name">RISE 미국AI밸류체인데일리고정커버드콜</span>
+            <span class="count">1건</span>
+            <span class="arrow">▼</span>
+          </div>
+          <div class="card-summary">엔비디아 긍정적 전망, 투자 관심 증가</div>
+          <div class="card-detail">
+            <div class="comment" data-search="AI 반등예상 엔비디아 담당 애널리스트 72명 중 56명 &#39;매수&#39; 의견">
+              <div class="comment-meta">
+                <span class="badge" style="background:#03C75A">네이버</span>
+                <span class="author">황***7</span>
+                <span class="date">2027.01.01</span> <span class="meta-stat">👁 5</span>
+              </div>
+              <div class="comment-title">AI 반등예상</div>
+              <div class="comment-body">엔비디아 담당 애널리스트 72명 중 56명 '매수' 의견</div>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header" onclick="this.parentElement.classList.toggle('open')">
+            <span class="tag tag-neutral">중립</span>
+            <span class="etf-name">RISE 미국테크100데일리고정커버드콜</span>
+            <span class="count">1건</span>
+            <span class="arrow">▼</span>
+          </div>
+          <div class="card-summary">커뮤니티에서 구체적인 의견 없이 매수 문의만 제기됨</div>
+          <div class="card-detail">
+            <div class="comment" data-search="뭐살까요">
+              <div class="comment-meta">
+                <span class="badge" style="background:#0064FF">토스</span>
+                <span class="author">신***********례</span>
+                <span class="date">2027.01.01</span>
+              </div>
+              
+              <div class="comment-body">뭐살까요</div>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header" onclick="this.parentElement.classList.toggle('open')">
+            <span class="tag tag-positive">긍정</span>
+            <span class="etf-name">RISE AI반도체TOP10</span>
+            <span class="count">1건</span>
+            <span class="arrow">▼</span>
+          </div>
+          <div class="card-summary">투자자들은 ETF의 실제 운용과 설명서 내용 일치에 긍정적 반응 보임</div>
+          <div class="card-detail">
+            <div class="comment" data-search="📊 설명서 vs 실제 운용  • 부합도: 일치(AI반도체 압축 운용).  • 본래 색깔: 국내 AI반도체 핵심 종목 TOP10에 플러스 종목을 더해 압축 운용합니다.  • 핵심 운용/DNA: AI반도체 밸류체인 핵심주를 소수로 압축한 고탄력 구조입니다.  • 포트폴리오 특징: 메모리·장비·소부장 핵심주를 집중해 반도체 업황 탄력을 노립니다.  • 비용 안내: 보수·매매 비용 증가는 ETF 가격에 이미 반영돼 실제 성과만 보시면 됩니다.  • 변곡점 1: 상반기 AI반도체 핵심주 비중을 압축해 업황 상승 탄력을 추구했습니다.  • 변곡점 2: 하반기 종목 교체를 통해 밸류체인 내 주도주를 선별했습니다.  🔍 경쟁 ETF 1:1 비교  • TIGER 코리아테크액티브 대비: 수익률 +46.19%(2위), 낙폭 -55.07%, 현금 스위칭형입니다.  • 구조 차이: TIGER는 현금 최대 16.86% 조절, RISE는 반도체 압축 상시 투자형입니다.  • KODEX 200 참고: 수익률 +31.29%로 지수 추종형 기준점입니다.  🎯 약점 2가지 &amp; 누구에게 맞나  • 약점 1 (반도체 쏠림): TOP10 압축 구조라 반도체 업황이 꺾이면 낙폭이 깊어집니다.  • 약점 2 (방어 수단 부족): 압축 상시 투자 구조로 현금 방어 여지가 좁습니다.  • 적합한 투자자: 국내 AI반도체 핵심주에 압축 베팅하고 싶은 공격형 투자자.  • 부적합한 투자자: 업종 분산과 현금 방어를 원하는 투자자.  🏁 한줄 결론  AI반도체 TOP10 압축이 정체성인 고탄력 상품입니다.  반도체 업황 방향이 성과를 좌우할 구조입니다.">
+              <div class="comment-meta">
+                <span class="badge" style="background:#0064FF">토스</span>
+                <span class="author">용**7</span>
+                <span class="date">2027.01.01</span>
+              </div>
+              
+              <div class="comment-body">📊 설명서 vs 실제 운용<br><br>• 부합도: 일치(AI반도체 압축 운용).<br><br>• 본래 색깔: 국내 AI반도체 핵심 종목 TOP10에 플러스 종목을 더해 압축 운용합니다.<br><br>• 핵심 운용/DNA: AI반도체 밸류체인 핵심주를 소수로 압축한 고탄력 구조입니다.<br><br>• 포트폴리오 특징: 메모리·장비·소부장 핵심주를 집중해 반도체 업황 탄력을 노립니다.<br><br>• 비용 안내: 보수·매매 비용 증가는 ETF 가격에 이미 반영돼 실제 성과만 보시면 됩니다.<br><br>• 변곡점 1: 상반기 AI반도체 핵심주 비중을 압축해 업황 상승 탄력을 추구했습니다.<br><br>• 변곡점 2: 하반기 종목 교체를 통해 밸류체인 내 주도주를 선별했습니다.<br><br>🔍 경쟁 ETF 1:1 비교<br><br>• TIGER 코리아테크액티브 대비: 수익률 +46.19%(2위), 낙폭 -55.07%, 현금 스위칭형입니다.<br><br>• 구조 차이: TIGER는 현금 최대 16.86% 조절, RISE는 반도체 압축 상시 투자형입니다.<br><br>• KODEX 200 참고: 수익률 +31.29%로 지수 추종형 기준점입니다.<br><br>🎯 약점 2가지 &amp; 누구에게 맞나<br><br>• 약점 1 (반도체 쏠림): TOP10 압축 구조라 반도체 업황이 꺾이면 낙폭이 깊어집니다.<br><br>• 약점 2 (방어 수단 부족): 압축 상시 투자 구조로 현금 방어 여지가 좁습니다.<br><br>• 적합한 투자자: 국내 AI반도체 핵심주에 압축 베팅하고 싶은 공격형 투자자.<br><br>• 부적합한 투자자: 업종 분산과 현금 방어를 원하는 투자자.<br><br>🏁 한줄 결론<br><br>AI반도체 TOP10 압축이 정체성인 고탄력 상품입니다.<br><br>반도체 업황 방향이 성과를 좌우할 구조입니다.</div>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header" onclick="this.parentElement.classList.toggle('open')">
+            <span class="tag tag-neutral">중립</span>
+            <span class="etf-name">RISE 미국고배당다우존스TOP10</span>
+            <span class="count">1건</span>
+            <span class="arrow">▼</span>
+          </div>
+          <div class="card-summary">커뮤니티에서 종목 교체 후 투자 관심 증가</div>
+          <div class="card-detail">
+            <div class="comment" data-search="종목교체 되면 들어가보고 싶네요">
+              <div class="comment-meta">
+                <span class="badge" style="background:#0064FF">토스</span>
+                <span class="author">로**빠</span>
+                <span class="date">2027.01.01</span>
+              </div>
+              
+              <div class="comment-body">종목교체 되면 들어가보고 싶네요</div>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header" onclick="this.parentElement.classList.toggle('open')">
+            <span class="tag tag-neutral">중립</span>
+            <span class="etf-name">RISE 미국S&P500데일리고정커버드콜</span>
+            <span class="count">1건</span>
+            <span class="arrow">▼</span>
+          </div>
+          <div class="card-summary">투자자들은 구성 비율과 전략에 대한 명확한 이해를 요구하고 있다</div>
+          <div class="card-detail">
+            <div class="comment" data-search="이주식 90프로는 지수에 투자하고 10프로만 고정으로 커버드 콜 인건가요??">
+              <div class="comment-meta">
+                <span class="badge" style="background:#0064FF">토스</span>
+                <span class="author">노**자</span>
+                <span class="date">2027.01.01</span> <span class="meta-stat">❤️ 3</span>
+              </div>
+              
+              <div class="comment-body">이주식 90프로는 지수에 투자하고 10프로만 고정으로 커버드 콜 인건가요??</div>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header" onclick="this.parentElement.classList.toggle('open')">
+            <span class="tag tag-neutral">중립</span>
+            <span class="etf-name">RISE 글로벌농업경제</span>
+            <span class="count">1건</span>
+            <span class="arrow">▼</span>
+          </div>
+          <div class="card-summary">구체적인 댓글 내용 부족으로 중립적 반응 추정</div>
+          <div class="card-detail">
+            <div class="comment" data-search="https://blog.naver.com/wkdalsgh7799/224125328404">
+              <div class="comment-meta">
+                <span class="badge" style="background:#0064FF">토스</span>
+                <span class="author">j**o</span>
+                <span class="date">2027.01.01</span> <span class="meta-stat">❤️ 3</span>
+              </div>
+              
+              <div class="comment-body">https://blog.naver.com/wkdalsgh7799/224125328404</div>
+            </div>
+          </div>
+        </div>
+  </div>
+  <div class="no-results" id="no-results" style="display:none">검색 결과가 없습니다.</div>
+
+</div>
+<script>
+(function() {
+  const input = document.getElementById('search-input');
+  const cards = Array.from(document.querySelectorAll('.card'));
+  const totalLine = document.getElementById('total-line');
+  const noResults = document.getElementById('no-results');
+  const originalTotal = totalLine.textContent;
+
+  document.querySelectorAll('.comment-title, .comment-body, .etf-name').forEach(el => {
+    el.dataset.orig = el.innerHTML;
+  });
+
+  function escapeReg(s) { return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
+
+  function highlight(el, term) {
+    if (!el) return;
+    const orig = el.dataset.orig || '';
+    if (!term) { el.innerHTML = orig; return; }
+    const ph = '@@RISE_BR_SENTINEL@@';
+    const safe = orig.replace(/<br\s*\/?>/gi, ph);
+    const re = new RegExp(escapeReg(term), 'gi');
+    el.innerHTML = safe.replace(re, m => '<mark>' + m + '</mark>').replace(new RegExp(ph, 'g'), '<br>');
+  }
+
+  function runSearch() {
+    const term = input.value.trim();
+    if (!term) {
+      cards.forEach(card => {
+        card.style.display = '';
+        card.classList.remove('open');
+        highlight(card.querySelector('.etf-name'), '');
+        card.querySelectorAll('.comment').forEach(c => {
+          c.style.display = '';
+          highlight(c.querySelector('.comment-title'), '');
+          highlight(c.querySelector('.comment-body'), '');
+        });
+      });
+      totalLine.textContent = originalTotal;
+      noResults.style.display = 'none';
+      return;
+    }
+    const termLower = term.toLowerCase();
+    let matchedCards = 0, matchedComments = 0;
+    cards.forEach(card => {
+      const nameEl = card.querySelector('.etf-name');
+      const nameMatched = ((nameEl && nameEl.dataset.orig) || '').toLowerCase().includes(termLower);
+      let cardMatched = nameMatched, cnt = 0;
+      highlight(nameEl, nameMatched ? term : '');
+      card.querySelectorAll('.comment').forEach(c => {
+        const data = (c.dataset.search || '').toLowerCase();
+        const commentMatched = data.includes(termLower);
+        if (commentMatched || nameMatched) {
+          c.style.display = '';
+          cnt++;
+          if (commentMatched) cardMatched = true;
+          highlight(c.querySelector('.comment-title'), commentMatched ? term : '');
+          highlight(c.querySelector('.comment-body'), commentMatched ? term : '');
+        } else {
+          c.style.display = 'none';
+        }
+      });
+      if (cardMatched) {
+        card.style.display = '';
+        card.classList.add('open');
+        matchedCards++;
+        matchedComments += cnt;
+      } else {
+        card.style.display = 'none';
+        card.classList.remove('open');
+      }
+    });
+    totalLine.textContent = '🔍 "' + term + '" 검색결과: ' + matchedCards + '종목 ' + matchedComments + '건';
+    noResults.style.display = matchedCards === 0 ? 'block' : 'none';
+  }
+
+  let t;
+  input.addEventListener('input', () => {
+    clearTimeout(t);
+    t = setTimeout(runSearch, 120);
+  });
+  input.addEventListener('search', runSearch);
+})();
+</script>
+</body>
+</html>
